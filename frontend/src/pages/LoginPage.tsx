@@ -4,7 +4,7 @@ import { Alert, Box, Button, CircularProgress, Paper, Stack, TextField, Typograp
 import { ApiError } from '../api/errors';
 import { useAuth } from '../auth/AuthContext';
 import { CheckIcon } from '../components/icons';
-import { ACCENT, ACCENT_DARK } from '../theme';
+import { ACCENT, SIDEBAR } from '../theme';
 
 /** What the product does, in three plain facts (shown beside the login form on a wide screen). */
 const PROMISES = ['Report a problem in under a minute', 'The right team is picked for you', 'Major incidents get a commander and a live timeline'];
@@ -41,7 +41,7 @@ export function LoginPage() {
   return (
     <Box component="main" sx={{ minHeight: '100vh', display: 'grid', gridTemplateColumns: { xs: '1fr', md: '1.1fr 1fr' } }}>
       {/* Left: what this is. Hidden on a phone, where the form alone is shown. */}
-      <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between', gap: 6, p: 8, bgcolor: ACCENT_DARK, color: '#fff' }}>
+      <Box sx={{ display: { xs: 'none', md: 'flex' }, flexDirection: 'column', justifyContent: 'space-between', gap: 6, p: 8, bgcolor: SIDEBAR, color: '#fff' }}>
         <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.5 }}>
           <Box aria-hidden sx={{ width: 32, height: 32, borderRadius: '50%', border: '3px solid #fff', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
             <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: '#fff' }} />

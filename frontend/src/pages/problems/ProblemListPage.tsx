@@ -5,7 +5,7 @@ import { Button, LinearProgress, MenuItem, Paper, Stack, Table, TableBody, Table
 import { useNames } from '../../api/lookups';
 import { useProblems, type ProblemStatus } from '../../api/problems';
 import { useAuth } from '../../auth/AuthContext';
-import { ErrorAlert, PriorityChip, ProblemStatusChip, formatDateTime } from '../../components/common';
+import { ErrorAlert, ListSkeleton, PriorityChip, ProblemStatusChip, formatDateTime } from '../../components/common';
 import { PROBLEM_STATUSES, PROBLEM_STATUS_LABEL, canCreateProblem } from './rules';
 
 /** All problems, newest first. A problem records the root cause (RCA) of one or more incidents. */
@@ -109,6 +109,7 @@ export function ProblemListPage() {
             </TableBody>
           </Table>
         </TableContainer>
+        {problems.isLoading && <ListSkeleton />}
         <TablePagination
           component="div"
           count={problems.data?.total ?? 0}

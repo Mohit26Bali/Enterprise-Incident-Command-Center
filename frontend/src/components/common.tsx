@@ -1,4 +1,5 @@
-import { Alert, Box, Chip } from '@mui/material';
+import { Alert, Box, Chip, Skeleton, Stack } from '@mui/material';
+import { PRIORITY_COLOR, STATUS_COLOR } from '../theme';
 import { ApiError } from '../api/errors';
 import type { IncidentState } from '../api/incidents';
 import type { MajorStatus } from '../api/majorIncidents';
@@ -20,7 +21,35 @@ export function ErrorAlert({ error }: { error: unknown }) {
   );
 }
 
-type Tone = 'neutral' | 'info' | 'warning' | 'success' | 'danger';
+/** A dot with a ring that widens and fades: something is going on right now. Decoration only, the words beside it say what. */
+export function LiveDot({ color }: { color: string }) {
+  return (
+    <Box
+      component="span"
+      aria-hidden
+      sx={{ position: 'relative', display: 'inline-block', width: 8, height: 8, borderRadius: '50%', bgcolor: color, flexShrink: 0, '&::after': { content: '""', position: 'absolute', inset: 0, borderRadius: '50%', bgcolor: color, animation: 'icc-pulse 1.8s ease-out infinite' } }}
+    />
+  );
+}
+
+/** Grey bars in the shape of a list, shown until the first answer arrives. */
+export function ListSkeleton({ rows = 6 }: { rows?: number }) {
+  return (
+    <Stack aria-hidden spacing={1} sx={{ px: 2, py: 1.5 }}>
+      {Array.from({ length: rows }, (_, i) => (
+        <Skeleton key={i} variant="rounded" height={32} animation="wave" />
+      ))}
+    </Stack>
+  );
+}
+
+/** The style of a list row whose record changed in the last minute: it lights up once. Give the row a key that includes the time. */
+export function changedRowStyle(updatedAt: string | null | undefined) {
+  const age = Date.now() - new Date(updatedAt ?? '').getTime();
+  return age < 60_000 ? { animation: 'icc-flash 2.4s ease-out' } : {};
+}
+
+type Tone = 'neutral' | 'info' | 'warning' | 'success' | 'danger' | 'high';
 
 /** Background and text of a status tag. The word always says the status; the colour only helps to scan. */
 const TONE: Record<Tone, { bg: string; fg: string }> = {
@@ -29,6 +58,7 @@ const TONE: Record<Tone, { bg: string; fg: string }> = {
   warning: { bg: '#fdf0d8', fg: '#7a4700' },
   success: { bg: '#e3f1e8', fg: '#17573a' },
   danger: { bg: '#fbe9e7', fg: '#93201a' },
+  high: { bg: '#fdebdc', fg: '#8f3d05' },
 };
 
 function Tag({ tone, label }: { tone: Tone; label: string }) {
@@ -41,7 +71,7 @@ export function StateChip({ state }: { state: IncidentState }) {
   return <Tag tone={STATE_TONE[state]} label={STATE_LABEL[state]} />;
 }
 
-const PRIORITY_TONE: Record<number, Tone> = { 1: 'danger', 2: 'warning', 3: 'info', 4: 'neutral', 5: 'neutral' };
+const PRIORITY_TONE: Record<number, Tone> = { 1: 'danger', 2: 'high', 3: 'warning', 4: 'info', 5: 'neutral' };
 
 export function PriorityChip({ priority }: { priority: number }) {
   return <Tag tone={PRIORITY_TONE[priority] ?? 'neutral'} label={`P${priority} ${PRIORITY_LABEL[priority] ?? ''}`.trim()} />;
@@ -59,11 +89,11 @@ export function timeAgo(value: string | null | undefined, now: number = Date.now
   return `${Math.floor(minutes / 1440)}d ago`;
 }
 
-/** Priority in a list: a red dot for Critical and High, plain text for the rest (the colour alone never carries the meaning). */
+/** Priority in a list: a dot in the priority's colour before the number and word (the colour alone never carries the meaning). */
 export function PriorityDot({ priority }: { priority: number }) {
   return (
-    <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, whiteSpace: 'nowrap' }}>
-      {priority <= 2 && <Box component="span" aria-hidden sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: priority === 1 ? 'error.main' : 'warning.main' }} />}
+    <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 0.75, whiteSpace: 'nowrap', fontWeight: priority === 1 ? 600 : 400, color: priority === 1 ? PRIORITY_COLOR[1] : 'inherit' }}>
+      <Box component="span" aria-hidden sx={{ width: 10, height: 10, borderRadius: '50%', bgcolor: PRIORITY_COLOR[priority] ?? PRIORITY_COLOR[5] }} />
       {`${priority} - ${PRIORITY_LABEL[priority] ?? ''}`}
     </Box>
   );
@@ -81,7 +111,13 @@ export function formatDateTime(value: string | null | undefined): string {
 const MAJOR_TONE: Record<MajorStatus, Tone> = { DECLARED: 'danger', MITIGATING: 'warning', RESOLVED: 'success', CLOSED: 'neutral' };
 
 export function MajorStatusChip({ status }: { status: MajorStatus }) {
-  return <Tag tone={MAJOR_TONE[status]} label={MAJOR_STATUS_LABEL[status]} />;
+  const active = status === 'DECLARED' || status === 'MITIGATING';
+  return (
+    <Box component="span" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+      {active && <LiveDot color={STATUS_COLOR[status]} />}
+      <Tag tone={MAJOR_TONE[status]} label={MAJOR_STATUS_LABEL[status]} />
+    </Box>
+  );
 }
 
 const PROBLEM_TONE: Record<ProblemStatus, Tone> = { NEW: 'info', ASSESS: 'info', ROOT_CAUSE_ANALYSIS: 'warning', FIX_IN_PROGRESS: 'warning', RESOLVED: 'success', CLOSED: 'neutral' };

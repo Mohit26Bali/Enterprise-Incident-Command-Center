@@ -4,7 +4,7 @@ import { Link as RouterLink, useNavigate } from 'react-router-dom';
 import { LinearProgress, MenuItem, Paper, Stack, Table, TableBody, TableCell, TableContainer, TableHead, TablePagination, TableRow, TextField, Typography } from '@mui/material';
 import { useMajorIncidents, type MajorStatus } from '../../api/majorIncidents';
 import { useNames } from '../../api/lookups';
-import { ErrorAlert, MajorStatusChip, formatDateTime } from '../../components/common';
+import { ErrorAlert, ListSkeleton, MajorStatusChip, formatDateTime } from '../../components/common';
 import { MAJOR_STATUSES, MAJOR_STATUS_LABEL } from './rules';
 
 /** All major incidents, newest first. A major incident is declared from the page of a priority 1 incident. */
@@ -90,6 +90,7 @@ export function MajorListPage() {
             </TableBody>
           </Table>
         </TableContainer>
+        {major.isLoading && <ListSkeleton />}
         <TablePagination
           component="div"
           count={major.data?.total ?? 0}

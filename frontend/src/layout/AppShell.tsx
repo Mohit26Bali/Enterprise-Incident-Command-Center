@@ -21,29 +21,32 @@ import { useAuth } from '../auth/AuthContext';
 import { ROLE_LABEL, menuFor } from '../auth/access';
 import { LiveUpdates } from '../components/LiveUpdates';
 import { NavIcon } from '../components/icons';
-import { ACCENT, ACCENT_DARK, ACCENT_TINT, INK, MUTED } from '../theme';
+import { ACCENT, GLOW, INK, ON_DARK, SIDEBAR } from '../theme';
 
 const DRAWER_WIDTH = 232;
 
-// Menu entries: quiet until pointed at; the open page is tinted with the accent and marked by a bar.
+// Menu entries on the dark side menu: quiet until pointed at; the open page is lifted and marked by a bright bar.
 const navItem = {
-  color: MUTED,
+  color: ON_DARK,
   borderRadius: 1,
   mb: 0.5,
   position: 'relative',
-  '&:hover': { bgcolor: '#f1f1ed', color: INK },
-  '&.active': { bgcolor: ACCENT_TINT, color: ACCENT_DARK },
-  '&.active::before': { content: '""', position: 'absolute', left: 0, top: 8, bottom: 8, width: 3, borderRadius: 2, bgcolor: ACCENT },
+  transition: 'background-color .15s, color .15s',
+  '&:hover': { bgcolor: 'rgba(255,255,255,0.07)', color: '#fff' },
+  '&.active, &.active:hover': { bgcolor: 'rgba(255,255,255,0.12)', color: '#fff' },
+  '&.active::before': { content: '""', position: 'absolute', left: 0, top: 8, bottom: 8, width: 3, borderRadius: 2, bgcolor: GLOW },
+  '&.Mui-focusVisible': { outline: `2px solid ${GLOW}`, outlineOffset: -2 },
 };
 
 /** The product name with its mark: a ring around a point, the thing a command centre watches. */
-function Brand({ compact = false }: { compact?: boolean }) {
+function Brand({ compact = false, onDark = false }: { compact?: boolean; onDark?: boolean }) {
+  const mark = onDark ? GLOW : ACCENT;
   return (
     <Box sx={{ display: 'flex', alignItems: 'center', gap: 1.25, minWidth: 0 }}>
-      <Box aria-hidden sx={{ width: 28, height: 28, borderRadius: '50%', border: `3px solid ${ACCENT}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
-        <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: ACCENT }} />
+      <Box aria-hidden sx={{ width: 28, height: 28, borderRadius: '50%', border: `3px solid ${mark}`, display: 'flex', alignItems: 'center', justifyContent: 'center', flexShrink: 0 }}>
+        <Box sx={{ width: 8, height: 8, borderRadius: '50%', bgcolor: mark }} />
       </Box>
-      <Typography component="div" noWrap sx={{ fontWeight: 600, fontSize: { xs: 15, md: 17 }, letterSpacing: '-0.01em', color: INK }}>
+      <Typography component="div" noWrap sx={{ fontWeight: 600, fontSize: { xs: 15, md: 17 }, letterSpacing: '-0.01em', color: onDark ? '#fff' : INK }}>
         {compact ? 'ICC' : 'Incident Command Center'}
       </Typography>
     </Box>
@@ -60,7 +63,7 @@ function SkipLink() {
 }
 
 /**
- * The employee's frame: a light top bar with the product name and three links, no side menu. Employees only report
+ * The employee's frame: a dark top bar with the product name and three links, no side menu. Employees only report
  * and follow incidents, so the console menu would be mostly empty for them.
  */
 function PortalShell() {
@@ -69,14 +72,14 @@ function PortalShell() {
   return (
     <Box sx={{ minHeight: '100vh', bgcolor: 'background.default' }}>
       <SkipLink />
-      <Box component="header" sx={{ bgcolor: '#fff', borderBottom: 1, borderColor: 'divider' }}>
+      <Box component="header" sx={{ bgcolor: SIDEBAR, color: '#fff', '& a:focus-visible, & button.Mui-focusVisible': { outlineColor: GLOW } }}>
         <Container maxWidth="lg" sx={{ display: 'flex', alignItems: 'center', gap: 2, flexWrap: 'wrap', py: 1.5 }}>
           <Box sx={{ mr: 'auto' }}>
-            <Brand />
+            <Brand onDark />
           </Box>
           <Box role="navigation" aria-label="Main menu" sx={{ display: 'flex', gap: 0.5, flexWrap: 'wrap', order: { xs: 3, md: 0 }, width: { xs: '100%', md: 'auto' } }}>
             {menuFor(user.role).map((item) => (
-              <Button key={item.path} component={NavLink} to={item.path} end color="inherit" sx={{ color: MUTED, '&.active': { bgcolor: ACCENT_TINT, color: ACCENT_DARK } }}>
+              <Button key={item.path} component={NavLink} to={item.path} end color="inherit" sx={{ color: ON_DARK, '&:hover': { bgcolor: 'rgba(255,255,255,0.07)', color: '#fff' }, '&.active': { bgcolor: 'rgba(255,255,255,0.14)', color: '#fff' } }}>
                 {item.label}
               </Button>
             ))}
@@ -84,7 +87,7 @@ function PortalShell() {
           <Typography data-testid="who" sx={{ display: { xs: 'none', md: 'block' }, fontSize: 14, fontWeight: 600 }}>
             {user.fullName}
           </Typography>
-          <Chip label={ROLE_LABEL[user.role]} size="small" sx={{ display: { xs: 'none', sm: 'inline-flex' } }} />
+          <Chip label={ROLE_LABEL[user.role]} size="small" sx={{ display: { xs: 'none', sm: 'inline-flex' }, bgcolor: 'rgba(255,255,255,0.14)', color: '#fff' }} />
           <Button variant="outlined" onClick={logout} sx={{ whiteSpace: 'nowrap' }}>
             Log out
           </Button>
@@ -170,7 +173,7 @@ export function AppShell() {
         open={permanent || open}
         onClose={() => setOpen(false)}
         ModalProps={{ keepMounted: true }}
-        sx={{ width: permanent ? DRAWER_WIDTH : 0, flexShrink: 0, '& .MuiDrawer-paper': { width: DRAWER_WIDTH, boxSizing: 'border-box', overflowX: 'hidden', bgcolor: '#fff', borderRightColor: 'divider' } }}
+        sx={{ width: permanent ? DRAWER_WIDTH : 0, flexShrink: 0, '& .MuiDrawer-paper': { width: DRAWER_WIDTH, boxSizing: 'border-box', overflowX: 'hidden', bgcolor: SIDEBAR, border: 0 } }}
       >
         {menu}
       </Drawer>

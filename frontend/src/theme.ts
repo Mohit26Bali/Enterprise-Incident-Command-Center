@@ -3,8 +3,8 @@ import { createTheme } from '@mui/material/styles';
 /**
  * The design system of the console. One place for colour, type and shape: screens use these tokens and set no colours of their own.
  *
- * - The interface is neutral (warm greys on white). Colour means something: the one accent marks the main action, links, focus and
- *   "where you are"; red, amber and green are kept for status.
+ * - The interface is neutral (cool greys on white) with a deep teal side menu. Colour means something: the accent marks the main
+ *   action, links, focus and "where you are"; urgency and status have their own fixed colours (PRIORITY_COLOR, STATUS_COLOR).
  * - One radius family (8 for controls, 12 for panels), one hairline, one spacing scale (4, 8, 12, 16, 24, 32, 48).
  * - Sentence case everywhere and nothing smaller than 13px.
  *
@@ -12,14 +12,37 @@ import { createTheme } from '@mui/material/styles';
  */
 export const INK = '#17191c';
 export const MUTED = '#575e66';
-export const LINE = '#e4e3de';
+export const LINE = '#e0e5e5';
 export const ACCENT = '#0b5d66';
 export const ACCENT_DARK = '#08464d';
 export const ACCENT_TINT = '#e8f1f1';
 
 /** Surfaces: the page behind the panels, and the quiet strip used for toolbars. */
-export const PAGE = '#f6f6f3';
-export const STRIP = '#fbfbf9';
+export const PAGE = '#f4f6f6';
+export const STRIP = '#fafbfb';
+
+/** The side menu, the employee's header and the login panel. ON_DARK is the text on it (9:1), GLOW the mark of "where you are". */
+export const SIDEBAR = '#0f2a2e';
+export const ON_DARK = '#bdd0d2';
+export const GLOW = '#5fd0c5';
+
+/** How urgent: 1 Critical to 5 Planning. Always shown together with the number or the word. */
+export const PRIORITY_COLOR: Record<number, string> = { 1: '#b3261e', 2: '#c2570c', 3: '#9a6b00', 4: '#2f6f8f', 5: '#6b7280' };
+
+/** Where a record stands, for incidents, major incidents and problems (the dashboard bars). */
+export const STATUS_COLOR: Record<string, string> = {
+  NEW: '#2f6f8f',
+  ASSESS: '#4a7fa8',
+  IN_PROGRESS: '#9a6b00',
+  ON_HOLD: '#6b7280',
+  ROOT_CAUSE_ANALYSIS: '#9a6b00',
+  FIX_IN_PROGRESS: '#c2570c',
+  DECLARED: '#b3261e',
+  MITIGATING: '#c2570c',
+  RESOLVED: '#216e46',
+  CLOSED: '#8b9497',
+  CANCELLED: '#b5bcbe',
+};
 
 /** Kept under their old names because screens import them. */
 export const NAVY = INK;
@@ -38,6 +61,14 @@ const DISPLAY = '"Segoe UI Variable Display", "Segoe UI", system-ui, -apple-syst
 /** The ring around whatever the keyboard is on. */
 const FOCUS = { outline: `2px solid ${ACCENT}`, outlineOffset: 2 };
 const PHONE = '@media (max-width: 599.95px)';
+
+/** The few movements of the console: bars grow in, a live dot pulses, a row that just changed lights up once. */
+const MOTION = {
+  '@keyframes icc-grow': { from: { transform: 'scaleX(0)' }, to: { transform: 'scaleX(1)' } },
+  '@keyframes icc-rise': { from: { transform: 'scaleY(0)' }, to: { transform: 'scaleY(1)' } },
+  '@keyframes icc-pulse': { '0%': { transform: 'scale(1)', opacity: 0.7 }, '70%, 100%': { transform: 'scale(2.6)', opacity: 0 } },
+  '@keyframes icc-flash': { from: { backgroundColor: '#cdeee9' }, to: { backgroundColor: 'transparent' } },
+};
 
 export const theme = createTheme({
   palette: {
@@ -68,11 +99,12 @@ export const theme = createTheme({
   components: {
     MuiCssBaseline: {
       styleOverrides: {
+        ...MOTION,
         body: { fontVariantNumeric: 'tabular-nums' },
         a: { color: ACCENT, textUnderlineOffset: 3, textDecorationThickness: 1, textDecorationColor: 'rgba(11,93,102,0.35)' },
         'a:hover': { textDecorationColor: ACCENT },
         'a:focus-visible': FOCUS,
-        '@media (prefers-reduced-motion: reduce)': { '*, *::before, *::after': { transitionDuration: '0.01ms !important', animationDuration: '0.01ms !important' } },
+        '@media (prefers-reduced-motion: reduce)': { '*, *::before, *::after': { transitionDuration: '0.01ms !important', animationDuration: '0.01ms !important', animationIterationCount: '1 !important' } },
       },
     },
     MuiButtonBase: { styleOverrides: { root: { '&.Mui-focusVisible': FOCUS } } },

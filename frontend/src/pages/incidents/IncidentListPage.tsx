@@ -22,7 +22,7 @@ import {
 import { useIncidents, type IncidentScope, type IncidentState } from '../../api/incidents';
 import { useNames } from '../../api/lookups';
 import { useAuth } from '../../auth/AuthContext';
-import { ErrorAlert, PriorityDot, StateChip, formatDateTime, timeAgo } from '../../components/common';
+import { ErrorAlert, ListSkeleton, PriorityDot, StateChip, changedRowStyle, formatDateTime, timeAgo } from '../../components/common';
 import { Breadcrumb } from '../../components/record';
 import { PRIORITY_LABEL } from './rules';
 import { STRIP } from '../../theme';
@@ -108,7 +108,7 @@ export function IncidentListPage() {
               </TableHead>
               <TableBody>
                 {rows.map((incident) => (
-                  <TableRow key={incident.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate(`/incidents/${incident.id}`)}>
+                  <TableRow key={`${incident.id}-${incident.updatedAt}`} hover sx={{ cursor: 'pointer', ...changedRowStyle(incident.updatedAt) }} onClick={() => navigate(`/incidents/${incident.id}`)}>
                     <TableCell>
                       <RouterLink to={`/incidents/${incident.id}`} onClick={(e) => e.stopPropagation()}>
                         {incident.shortDescription}
@@ -134,6 +134,7 @@ export function IncidentListPage() {
               </TableBody>
             </Table>
           </TableContainer>
+          {incidents.isLoading && <ListSkeleton />}
           <TablePagination
             component="div"
             count={incidents.data?.total ?? 0}
@@ -228,7 +229,7 @@ export function IncidentListPage() {
             </TableHead>
             <TableBody>
               {rows.map((incident) => (
-                <TableRow key={incident.id} hover sx={{ cursor: 'pointer' }} onClick={() => navigate(`/incidents/${incident.id}`)}>
+                <TableRow key={`${incident.id}-${incident.updatedAt}`} hover sx={{ cursor: 'pointer', ...changedRowStyle(incident.updatedAt) }} onClick={() => navigate(`/incidents/${incident.id}`)}>
                   <TableCell>
                     <RouterLink to={`/incidents/${incident.id}`} onClick={(e) => e.stopPropagation()}>
                       {incident.number}
@@ -256,6 +257,7 @@ export function IncidentListPage() {
             </TableBody>
           </Table>
         </TableContainer>
+        {incidents.isLoading && <ListSkeleton />}
         <TablePagination
           component="div"
           count={incidents.data?.total ?? 0}

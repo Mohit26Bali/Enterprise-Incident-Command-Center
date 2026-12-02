@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from 'react';
-import { Alert, Box, Button, LinearProgress, Paper, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
+import { Alert, Box, Button, LinearProgress, Paper, Skeleton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
 import { useDashboardSummary, useTrends, type DashboardSummary } from '../../api/dashboard';
-import { ErrorAlert, formatDateTime } from '../../components/common';
-import { ACCENT, LINE } from '../../theme';
+import { ErrorAlert, LiveDot, formatDateTime } from '../../components/common';
+import { ACCENT, LINE, PRIORITY_COLOR, STATUS_COLOR } from '../../theme';
 
 /** The small round "i" next to a card title: says where the numbers come from. */
 function Info({ text }: { text: string }) {
@@ -18,13 +18,14 @@ function Info({ text }: { text: string }) {
 const PART_NAME = { incidents: 'Incident service', majorIncidents: 'Major Incident service', problems: 'RCA service' };
 
 /** One number with its caption. */
-function Figure({ label, value, emphasis = false }: { label: string; value: number; emphasis?: boolean }) {
+function Figure({ label, value, emphasis = false, live = false }: { label: string; value: number; emphasis?: boolean; live?: boolean }) {
   return (
     <Box>
       <Typography variant="h3" component="div" sx={{ fontSize: '2rem', lineHeight: 1.2 }} color={emphasis && value > 0 ? 'error.main' : 'text.primary'}>
         {value}
       </Typography>
-      <Typography variant="caption" color="text.secondary">
+      <Typography variant="caption" color="text.secondary" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+        {live && value > 0 && <LiveDot color={PRIORITY_COLOR[1]} />}
         {label}
       </Typography>
     </Box>
@@ -34,7 +35,7 @@ function Figure({ label, value, emphasis = false }: { label: string; value: numb
 /** A card for one service. When its part is missing the card says so; the other cards stay filled. */
 function Card({ title, part, source, children }: { title: string; part: keyof typeof PART_NAME; source: string; children: ReactNode }) {
   return (
-    <Paper sx={{ p: 3 }} aria-label={title}>
+    <Paper sx={{ p: 3, transition: 'transform .15s, box-shadow .15s', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 24px rgba(15,42,46,0.08)' } }} aria-label={title}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1.5 }}>
         <Typography variant="h6" component="h2" sx={{ mr: 'auto' }}>
           {title}
@@ -51,7 +52,7 @@ function Card({ title, part, source, children }: { title: string; part: keyof ty
 }
 
 /** The breakdown of a count map, in a fixed order (plus anything else the server sent): label, count, and a bar to compare. */
-function Breakdown({ counts, order, labels }: { counts: Record<string, number>; order: string[]; labels: Record<string, string> }) {
+function Breakdown({ counts, order, labels, colors = STATUS_COLOR }: { counts: Record<string, number>; order: string[]; labels: Record<string, string>; colors?: Record<string, string> }) {
   const keys = [...new Set([...order, ...Object.keys(counts)])].filter((k) => counts[k] !== undefined);
   if (keys.length === 0) {
     return (
@@ -69,7 +70,7 @@ function Breakdown({ counts, order, labels }: { counts: Record<string, number>; 
             {labels[k] ?? k}
           </Typography>
           <Box aria-hidden sx={{ height: 6, borderRadius: 3, bgcolor: LINE, overflow: 'hidden' }}>
-            <Box sx={{ height: '100%', width: `${(counts[k] / max) * 100}%`, bgcolor: ACCENT, borderRadius: 3 }} />
+            <Box sx={{ height: '100%', width: `${(counts[k] / max) * 100}%`, bgcolor: colors[k] ?? ACCENT, borderRadius: 3, transformOrigin: 'left', animation: 'icc-grow .6s ease-out', transition: 'width .4s ease' }} />
           </Box>
           <Typography variant="body2" sx={{ textAlign: 'right', fontWeight: 600 }}>
             {counts[k]}
@@ -108,7 +109,7 @@ function Cards({ summary }: { summary: DashboardSummary }) {
               <Figure label="Total" value={incidents.total} />
             </Box>
             <Breakdown counts={incidents.byState} order={['NEW', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED', 'CANCELLED']} labels={STATE_LABEL} />
-            <Breakdown counts={incidents.byPriority} order={['1', '2', '3', '4', '5']} labels={PRIORITY_NAME} />
+            <Breakdown counts={incidents.byPriority} order={['1', '2', '3', '4', '5']} labels={PRIORITY_NAME} colors={PRIORITY_COLOR} />
           </Stack>
         )}
       </Card>
@@ -116,7 +117,7 @@ function Cards({ summary }: { summary: DashboardSummary }) {
         {majorIncidents && (
           <Stack spacing={2}>
             <Box sx={figures}>
-              <Figure label="Active" value={majorIncidents.active} emphasis />
+              <Figure label="Active" value={majorIncidents.active} emphasis live />
               <Figure label="Total" value={majorIncidents.total} />
             </Box>
             <Breakdown counts={majorIncidents.byStatus} order={['DECLARED', 'MITIGATING', 'RESOLVED', 'CLOSED']} labels={MAJOR_LABEL} />
@@ -140,7 +141,7 @@ function Cards({ summary }: { summary: DashboardSummary }) {
 }
 
 function Bar({ value, max, height, color }: { value: number; max: number; height: number; color: string }) {
-  return <Box sx={{ width: '38%', maxWidth: 22, height: value === 0 ? 2 : Math.max(4, (value / max) * height), bgcolor: color, borderRadius: '2px 2px 0 0', opacity: value === 0 ? 0.25 : 1 }} />;
+  return <Box sx={{ width: '38%', maxWidth: 22, height: value === 0 ? 2 : Math.max(4, (value / max) * height), bgcolor: color, borderRadius: '2px 2px 0 0', opacity: value === 0 ? 0.25 : 1, transformOrigin: 'bottom', animation: 'icc-rise .6s ease-out', transition: 'height .4s ease' }} />;
 }
 
 function Legend({ color, label }: { color: string; label: string }) {
@@ -218,7 +219,13 @@ export function DashboardPage() {
         </Button>
       </Box>
 
-      {summary.isLoading && <LinearProgress />}
+      {summary.isLoading && (
+        <Box aria-hidden sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
+          {[0, 1, 2].map((i) => (
+            <Skeleton key={i} variant="rounded" height={320} animation="wave" sx={{ borderRadius: 3 }} />
+          ))}
+        </Box>
+      )}
       <ErrorAlert error={summary.error} />
       {summary.data && summary.data.unavailable.length > 0 && (
         <Alert severity="warning">Some figures are missing because a service did not answer: {summary.data.unavailable.join(', ')}. The cards that could be filled are shown.</Alert>
