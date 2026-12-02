@@ -2,7 +2,7 @@
 
 A training project: a thin console where IT responders report and handle incidents, run major incidents, record root causes and see a dashboard. Java, Spring Boot microservices, and a React (Material UI) frontend.
 
-Current status (2026-12-02): ServiceNow-first. With `ICC_IDENTITY_MODE=servicenow` and `ICC_INCIDENT_STORE=servicenow`, users and login, incidents, major incidents and problems live in ServiceNow; MySQL holds ICC's own data (keys, links, corrective actions, rules, audit). 470 backend tests. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the settings.
+Current status (2026-12-02): ServiceNow-first. With `ICC_IDENTITY_MODE=servicenow` and `ICC_INCIDENT_STORE=servicenow`, users and login, incidents, major incidents and problems live in ServiceNow; MySQL holds ICC's own data (keys, links, corrective actions, rules, audit). 477 backend tests. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for the settings.
 
 ## Prerequisites
 
