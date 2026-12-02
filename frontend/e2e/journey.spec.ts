@@ -75,7 +75,8 @@ test('a network engineer accepts it, comments and escalates it to a major incide
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^Major incident #\d+$/);
   majorUrl = new URL(page.url()).pathname;
-  await expect(page.locator('.MuiChip-root', { hasText: 'Declared' })).toBeVisible();
+  // The status is the state of the incident: it was accepted (In progress), so the major incident starts at Mitigating.
+  await expect(page.getByRole('list', { name: 'Status' }).locator('[aria-current="step"]')).toHaveText('Mitigating');
   await expect(page.getByText(`Major incident declared for ${incidentNumber}`)).toBeVisible();
   await logout(page);
 });
@@ -88,27 +89,24 @@ test('the major incident is run through its timeline and status steps', async ({
   await expect(page.getByText('Spare router on site.')).toBeVisible();
 
   // Only the next step is offered.
-  await expect(page.getByRole('button', { name: 'Move to Resolved' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'Move to Mitigating' }).click();
-  await expect(page.getByText('Status changed from DECLARED to MITIGATING')).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Move to Closed' })).toHaveCount(0);
 
-  // The incident itself is resolved, then the major incident.
-  await openIncident(page);
-  await page.getByRole('button', { name: 'Resolve', exact: true }).click();
+  // Resolving the major incident resolves its incident.
+  await page.getByRole('button', { name: 'Move to Resolved' }).click();
   const dialog = page.getByRole('dialog');
-  await choose(page, 'Resolution code', 'Solution provided');
   await dialog.getByLabel('Resolution notes').fill('Router replaced.');
   await dialog.getByRole('button', { name: 'Resolve', exact: true }).click();
-  await expect(page.getByText('Resolution: Solution provided')).toBeVisible();
-
-  await page.goto(majorUrl);
-  await page.getByRole('button', { name: 'Move to Resolved' }).click();
   await expect(page.getByText('Status changed from MITIGATING to RESOLVED')).toBeVisible();
+  await openIncident(page);
+  await expect(page.locator('.MuiChip-root', { hasText: 'Resolved' }).first()).toBeVisible();
+  await page.goto(majorUrl);
 
   // From the resolved major incident, straight to a problem with everything chosen.
   await page.getByRole('link', { name: 'Create a problem for this major incident' }).click();
   await page.getByLabel('Title').fill(`[e2e-pw] ${tag} router failure`);
   await page.getByLabel(/^Description/).fill('Why did the core router fail?');
+  // The incident from the link is read from ServiceNow, so it takes a moment to appear in the form.
+  await expect(page.locator('.MuiChip-root', { hasText: incidentNumber })).toBeVisible();
   await page.getByRole('button', { name: 'Create problem' }).click();
   await expect(page.getByRole('heading', { level: 1 })).toHaveText(/^PRB\d+$/);
   problemUrl = new URL(page.url()).pathname;

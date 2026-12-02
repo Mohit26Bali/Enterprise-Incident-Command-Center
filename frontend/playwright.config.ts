@@ -7,8 +7,8 @@ import { defineConfig } from '@playwright/test';
  */
 export default defineConfig({
   testDir: './e2e',
-  timeout: 90_000,
-  expect: { timeout: 10_000 },
+  timeout: 150_000, // every screen reads ServiceNow, which can take several seconds
+  expect: { timeout: 30_000 },
   workers: 1, // the journey is one story told in order
   retries: 0,
   reporter: [['list']],

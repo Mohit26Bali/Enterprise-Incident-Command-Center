@@ -55,7 +55,10 @@ export function ProblemNewPage() {
   const presetMajor = useMajorIncident(Number(params.get('major')) || 0);
   useEffect(() => {
     const incident = presetIncident.data?.incident;
-    if (incident) setChosenIncidents((current) => (current.some((c) => c.id === incident.id) ? current : [...current, incident]));
+    if (!incident) return;
+    setChosenIncidents((current) => (current.some((c) => c.id === incident.id) ? current : [...current, incident]));
+    // It can arrive after an early "Create problem": then the "choose an incident" message is no longer true.
+    setErrors((current) => ({ ...current, incidents: undefined }));
   }, [presetIncident.data]);
   useEffect(() => {
     const major = presetMajor.data?.majorIncident;
