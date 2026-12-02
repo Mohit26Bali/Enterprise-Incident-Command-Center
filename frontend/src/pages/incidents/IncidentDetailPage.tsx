@@ -189,8 +189,8 @@ export function IncidentDetailPage() {
               {incident.majorIncidentId != null && <Tab value="major" label="Major incident" />}
             </Tabs>
             {incident.majorIncidentId != null && tab === 'major' && (
-              <Box sx={{ p: 3 }}>
-                <RecordForm>
+              <Box>
+                <RecordForm beside>
                   <FormRow label="Major incident">
                     <RouterLink to={`/major-incidents/${incident.majorIncidentId}`}>{`Major incident #${incident.majorIncidentId}`}</RouterLink>
                   </FormRow>
