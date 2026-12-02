@@ -1,0 +1,522 @@
+<?xml version="1.0" encoding="UTF-8"?><unload unload_date="2026-12-02 12:15:10">
+<sys_remote_update_set action="INSERT_OR_UPDATE">
+<application display_value="Global">global</application>
+<application_name>Global</application_name>
+<application_scope>global</application_scope>
+<application_version/>
+<collisions/>
+<commit_date/>
+<deleted/>
+<description/>
+<inserted/>
+<name>ICC ATF</name>
+<origin_sys_id/>
+<parent display_value=""/>
+<release_date/>
+<remote_base_update_set display_value=""/>
+<remote_parent_id/>
+<remote_sys_id>f7f6eb1bc3f09f106c19b13ed401315c</remote_sys_id>
+<state>loaded</state>
+<summary/>
+<sys_class_name>sys_remote_update_set</sys_class_name>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:08</sys_created_on>
+<sys_id>4b933f5fc3349f106c19b13ed40131d2</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:08</sys_updated_on>
+<update_set display_value=""/>
+<update_source display_value=""/>
+<updated/>
+</sys_remote_update_set>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_8ffd6f57c3349f106c19b13ed4013110</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test"><sys_atf_test action="INSERT_OR_UPDATE"><active>true</active><copied_from/><description/><enable_parameterized_testing>false</enable_parameterized_testing><fail_on_server_error>true</fail_on_server_error><name>ICC ATF 4 Resolve needs notes</name><parameters/><remember/><sn_atf_tg_generated>false</sn_atf_tg_generated><sys_class_name>sys_atf_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:42</sys_created_on><sys_id>8ffd6f57c3349f106c19b13ed4013110</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ICC ATF 4 Resolve needs notes</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_8ffd6f57c3349f106c19b13ed4013110</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:42</sys_updated_on><test_origin>manual</test_origin></sys_atf_test><sys_variable_value action="delete_multiple" query="document_key=8ffd6f57c3349f106c19b13ed4013110"/></record_update>]]></payload>
+<payload_hash>-1351002809</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>03937793c3749f106c19b13ed401319e</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a23697ba120000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>ICC ATF 4 Resolve needs notes</target_name>
+<type>Test</type>
+<update_domain>global</update_domain>
+<update_guid>410eaf5702349f10a7908c991c045c8b</update_guid>
+<update_guid_history>410eaf5702349f10a7908c991c045c8b:-1351002809</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_suite_test_8e2f631bc3349f106c19b13ed4013199</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order>2</order><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:55:57</sys_created_on><sys_id>8e2f631bc3349f106c19b13ed4013199</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ab782bdbc3f09f106c19b13ed40131ba</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_suite_test_8e2f631bc3349f106c19b13ed4013199</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:55:57</sys_updated_on><test display_value="ICC ATF 2 Network incident record">ab782bdbc3f09f106c19b13ed40131ba</test><test_suite display_value="ICC Test Suite">80ee2bd7c3349f106c19b13ed401315f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+<payload_hash>-855028930</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>07937793c3749f106c19b13ed401319f</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369c867b0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>ab782bdbc3f09f106c19b13ed40131ba</target_name>
+<type>Test Suite Test</type>
+<update_domain>global</update_domain>
+<update_guid>313fe31b40349f10ec928ec4dbab1010</update_guid>
+<update_guid_history>313fe31b40349f10ec928ec4dbab1010:-855028930</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_properties_99ca5ab55b1022001f80efe5f0f91a05</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_properties"><sys_properties action="INSERT_OR_UPDATE"><choices/><description>Enable test/test suite execution. The default value is false so that tests don't accidentally run on production systems. Update the value to 'true' on sub-production instances where you wish to run automated tests. This property is private; changes to its value will not move between instances in update sets or team development.</description><ignore_cache>false</ignore_cache><is_private>true</is_private><name>sn_atf.runner.enabled</name><read_roles>atf_test_admin,atf_test_designer</read_roles><suffix/><sys_class_name>sys_properties</sys_class_name><sys_created_by>system</sys_created_by><sys_created_on>2016-07-11 20:36:51</sys_created_on><sys_id>99ca5ab55b1022001f80efe5f0f91a05</sys_id><sys_mod_count>3</sys_mod_count><sys_name>sn_atf.runner.enabled</sys_name><sys_package display_value="Automated Test Framework" source="com.glide.automated_testing_framework">a03feb81f0b7031001ffe61a9d6c484a</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_properties_99ca5ab55b1022001f80efe5f0f91a05</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 12:11:22</sys_updated_on><type>boolean</type><value>false</value><write_roles>atf_test_admin</write_roles></sys_properties><sys_translated_text action="delete_multiple" query="documentkey=99ca5ab55b1022001f80efe5f0f91a05"/></record_update>]]></payload>
+<payload_hash>-518898593</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>0b937793c3749f106c19b13ed40131a0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a236aabea80000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>sn_atf.runner.enabled</target_name>
+<type>System Property</type>
+<update_domain>global</update_domain>
+<update_guid>d9c23b1360749f10574c0f8bba4f710f</update_guid>
+<update_guid_history>d9c23b1360749f10574c0f8bba4f710f:-518898593,f3dfe75bc9349f1018290dda4ae21abd:-79343820,c6dfab973d349f10b2ed6506b1a852b4:-518898593</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_7ea9ef1bc3f09f106c19b13ed40131d2</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Insert a record into 'problem' with the following values:
+Problem statement = [atf] problem
+and Correlation ID = icc-problem-atf
+Confirm the record was successfully inserted</description><display_name>Record Insert</display_name><inputs/><mugshots_cache_json/><notes/><order>1</order><step_config display_value="Record Insert">14872288df60220062fe6c7a4df26319</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:49:16</sys_created_on><sys_id>7ea9ef1bc3f09f106c19b13ed40131d2</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Insert</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_7ea9ef1bc3f09f106c19b13ed40131d2</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:49:16</sys_updated_on><table>problem</table><test display_value="ICC ATF 3 New problem">da892b5fc3f09f106c19b13ed401317b</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=7ea9ef1bc3f09f106c19b13ed40131d2"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7ea9ef1bc3f09f106c19b13ed40131d2</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:49:16</sys_created_on><sys_id>08bd2f17c3349f106c19b13ed4013191</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:49:16</sys_updated_on><value>record_successfully_inserted</value><variable display_value="Assert type">9024a37f671003007ba405225685efe5</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7ea9ef1bc3f09f106c19b13ed40131d2</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:49:16</sys_created_on><sys_id>4cbd2f17c3349f106c19b13ed4013191</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:49:16</sys_updated_on><value>1</value><variable display_value="Enforce security">e6e3c7535320220002c6435723dc3496</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7ea9ef1bc3f09f106c19b13ed40131d2</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:49:16</sys_created_on><sys_id>80bd2f17c3349f106c19b13ed4013192</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:49:16</sys_updated_on><value>problem</value><variable display_value="Table">90144b535320220002c6435723dc3488</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7ea9ef1bc3f09f106c19b13ed40131d2</document_key><order>400</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:49:16</sys_created_on><sys_id>c4bd2f17c3349f106c19b13ed4013192</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:49:16</sys_updated_on><value>short_description=[atf] problem^correlation_id=icc-problem-atf^EQ</value><variable display_value="Field values">dd54cf535320220002c6435723dc34fd</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_14872288df60220062fe6c7a4df26319^id=7ea9ef1bc3f09f106c19b13ed40131d2"/></record_update>]]></payload>
+<payload_hash>249735423</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>0f933f5fc3349f106c19b13ed40131d4</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369668ed0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>problem</table>
+<target_name>Record Insert</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>88bd2f17c1349f10b3bb49b04ae22d95</update_guid>
+<update_guid_history>88bd2f17c1349f10b3bb49b04ae22d95:249735423</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_8b87af5bc3f09f106c19b13ed401318c</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Insert a record into 'incident' with the following values:
+Short description = [atf] critical priority
+and Impact = 1 - High
+and Urgency = 1 - High
+Confirm the record was successfully inserted</description><display_name>Record Insert</display_name><inputs/><mugshots_cache_json/><notes/><order>1</order><step_config display_value="Record Insert">14872288df60220062fe6c7a4df26319</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:24:51</sys_created_on><sys_id>8b87af5bc3f09f106c19b13ed401318c</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Insert</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_8b87af5bc3f09f106c19b13ed401318c</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:24:51</sys_updated_on><table>incident</table><test display_value="ICC ATF 1 Critical priority">7957e75bc3f09f106c19b13ed4013112</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=8b87af5bc3f09f106c19b13ed401318c"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>8b87af5bc3f09f106c19b13ed401318c</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:24:51</sys_created_on><sys_id>1e18ab9bc3f09f106c19b13ed4013136</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:24:51</sys_updated_on><value>1</value><variable display_value="Enforce security">e6e3c7535320220002c6435723dc3496</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>8b87af5bc3f09f106c19b13ed401318c</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:24:51</sys_created_on><sys_id>5218ab9bc3f09f106c19b13ed4013137</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:24:51</sys_updated_on><value>incident</value><variable display_value="Table">90144b535320220002c6435723dc3488</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>8b87af5bc3f09f106c19b13ed401318c</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:24:51</sys_created_on><sys_id>5e18ab9bc3f09f106c19b13ed4013135</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:24:51</sys_updated_on><value>record_successfully_inserted</value><variable display_value="Assert type">9024a37f671003007ba405225685efe5</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>8b87af5bc3f09f106c19b13ed401318c</document_key><order>400</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:24:51</sys_created_on><sys_id>9618ab9bc3f09f106c19b13ed4013137</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:24:51</sys_updated_on><value>short_description=[atf] critical priority^impact=1^urgency=1^EQ</value><variable display_value="Field values">dd54cf535320220002c6435723dc34fd</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_14872288df60220062fe6c7a4df26319^id=8b87af5bc3f09f106c19b13ed401318c"/></record_update>]]></payload>
+<payload_hash>-210819864</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>43933f5fc3349f106c19b13ed40131d5</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a236800e6a0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>incident</table>
+<target_name>Record Insert</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>5618af9b0af09f10a3fb0beed71451b3</update_guid>
+<update_guid_history>5618af9b0af09f10a3fb0beed71451b3:-210819864</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_ab782bdbc3f09f106c19b13ed40131ba</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test"><sys_atf_test action="INSERT_OR_UPDATE"><active>true</active><copied_from/><description/><enable_parameterized_testing>false</enable_parameterized_testing><fail_on_server_error>true</fail_on_server_error><name>ICC ATF 2 Network incident record</name><parameters/><remember/><sn_atf_tg_generated>false</sn_atf_tg_generated><sys_class_name>sys_atf_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:48</sys_created_on><sys_id>ab782bdbc3f09f106c19b13ed40131ba</sys_id><sys_mod_count>1</sys_mod_count><sys_name>ICC ATF 2 Network incident record</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_ab782bdbc3f09f106c19b13ed40131ba</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:54:18</sys_updated_on><test_origin>manual</test_origin></sys_atf_test><sys_variable_value action="delete_multiple" query="document_key=ab782bdbc3f09f106c19b13ed40131ba"/></record_update>]]></payload>
+<payload_hash>856816295</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>47937793c3749f106c19b13ed401319e</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369b04af0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>ICC ATF 2 Network incident record</target_name>
+<type>Test</type>
+<update_domain>global</update_domain>
+<update_guid>f1dea757ff349f10961572fe4fd6ac7c</update_guid>
+<update_guid_history>f1dea757ff349f10961572fe4fd6ac7c:856816295,47882fd7d7f09f106a5b4f21d0b18016:-339874987</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_suite_test_bd4fe31bc3349f106c19b13ed40131f0</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order>3</order><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:56:28</sys_created_on><sys_id>bd4fe31bc3349f106c19b13ed40131f0</sys_id><sys_mod_count>0</sys_mod_count><sys_name>da892b5fc3f09f106c19b13ed401317b</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_suite_test_bd4fe31bc3349f106c19b13ed40131f0</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:56:28</sys_updated_on><test display_value="ICC ATF 3 New problem">da892b5fc3f09f106c19b13ed401317b</test><test_suite display_value="ICC Test Suite">80ee2bd7c3349f106c19b13ed401315f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+<payload_hash>1108121620</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>4b937793c3749f106c19b13ed401319f</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369d01b40000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>da892b5fc3f09f106c19b13ed401317b</target_name>
+<type>Test Suite Test</type>
+<update_domain>global</update_domain>
+<update_guid>295fa71b87349f1023241d550c4547a7</update_guid>
+<update_guid_history>295fa71b87349f1023241d550c4547a7:1108121620</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_16a82fdbc3f09f106c19b13ed4013153</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Insert a record into 'incident' with the following values:
+Short description = [atf] network
+and Category = Network
+and Assignment group = Network_eicc
+Confirm the record was successfully inserted</description><display_name>Record Insert</display_name><inputs/><mugshots_cache_json/><notes/><order>1</order><step_config display_value="Record Insert">14872288df60220062fe6c7a4df26319</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:29:05</sys_created_on><sys_id>16a82fdbc3f09f106c19b13ed4013153</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Insert</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_16a82fdbc3f09f106c19b13ed4013153</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:29:05</sys_updated_on><table>incident</table><test display_value="ICC ATF 2 Network incident">ab782bdbc3f09f106c19b13ed40131ba</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=16a82fdbc3f09f106c19b13ed4013153"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>16a82fdbc3f09f106c19b13ed4013153</document_key><order>400</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:29:05</sys_created_on><sys_id>1419ab53c3f09f106c19b13ed4013135</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:29:05</sys_updated_on><value>short_description=[atf] network^category=network^assignment_group=024a314ec3b417106c19b13ed40131e5^EQ</value><variable display_value="Field values">dd54cf535320220002c6435723dc34fd</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>16a82fdbc3f09f106c19b13ed4013153</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:29:05</sys_created_on><sys_id>5419ab53c3f09f106c19b13ed4013134</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:29:05</sys_updated_on><value>record_successfully_inserted</value><variable display_value="Assert type">9024a37f671003007ba405225685efe5</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>16a82fdbc3f09f106c19b13ed4013153</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:29:05</sys_created_on><sys_id>9819ab53c3f09f106c19b13ed4013134</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:29:05</sys_updated_on><value>1</value><variable display_value="Enforce security">e6e3c7535320220002c6435723dc3496</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>16a82fdbc3f09f106c19b13ed4013153</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:29:05</sys_created_on><sys_id>dc19ab53c3f09f106c19b13ed4013134</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:29:05</sys_updated_on><value>incident</value><variable display_value="Table">90144b535320220002c6435723dc3488</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_14872288df60220062fe6c7a4df26319^id=16a82fdbc3f09f106c19b13ed4013153"/></record_update>]]></payload>
+<payload_hash>-322314337</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:08</sys_created_on>
+<sys_id>83933f5fc3349f106c19b13ed40131d3</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a23683ef470000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:08</sys_updated_on>
+<table>incident</table>
+<target_name>Record Insert</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>1019eb1f32f09f10fccac99d00022f68</update_guid>
+<update_guid_history>1019eb1f32f09f10fccac99d00022f68:-322314337</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_2e29af1fc3f09f106c19b13ed40131db</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Validate record from table 'incident' matches the following condition:
+Assignment group = Network_eicc
+and State = New
+With a failure timeout of 5 Seconds</description><display_name>Record Validation</display_name><inputs/><inputs/><mugshots_cache_json/><notes/><order>2</order><step_config display_value="Record Validation">1f39a288df60220062fe6c7a4df2639d</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>2e29af1fc3f09f106c19b13ed40131db</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Validation</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_2e29af1fc3f09f106c19b13ed40131db</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><table>incident</table><test display_value="ICC ATF 2 Network incident">ab782bdbc3f09f106c19b13ed40131ba</test><timeout>1970-01-01 00:00:05</timeout><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=2e29af1fc3f09f106c19b13ed40131db"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>2e29af1fc3f09f106c19b13ed40131db</document_key><order>10</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>0c8927dfc3b09f106c19b13ed40131da</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><value>1</value><variable display_value="Enforce security">cbddfa135320220002c6435723dc3415</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>2e29af1fc3f09f106c19b13ed40131db</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>408927dfc3b09f106c19b13ed40131db</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><value>incident</value><variable display_value="Table">6aad5a575360220002c6435723dc34b0</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>2e29af1fc3f09f106c19b13ed40131db</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>808927dfc3b09f106c19b13ed40131da</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><value>record_validated</value><variable display_value="Assert type">67400008676003007ba405225685efa4</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>2e29af1fc3f09f106c19b13ed40131db</document_key><order>300</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>848927dfc3b09f106c19b13ed40131db</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><value>assignment_group=024a314ec3b417106c19b13ed40131e5^state=1^EQ</value><variable display_value="Field values">ff6e125353a0220002c6435723dc3442</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>2e29af1fc3f09f106c19b13ed40131db</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>c48927dfc3b09f106c19b13ed40131da</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><value/><variable display_value="Record">52ed1e5b5360220002c6435723dc3421</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="id=2e29af1fc3f09f106c19b13ed40131db"/><sys_element_mapping action="INSERT_OR_UPDATE"><field>enforce_security</field><id>2e29af1fc3f09f106c19b13ed40131db</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>bb7927dfc3b09f106c19b13ed40131d9</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>field_values</field><id>2e29af1fc3f09f106c19b13ed40131db</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>cc8927dfc3b09f106c19b13ed40131d9</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>record_id</field><id>2e29af1fc3f09f106c19b13ed40131db</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:30:58</sys_created_on><sys_id>777927dfc3b09f106c19b13ed40131d9</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:30:58</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value>{{step['16a82fdbc3f09f106c19b13ed4013153'].record_id}}</value></sys_element_mapping></record_update>]]></payload>
+<payload_hash>-2017091646</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>83933f5fc3349f106c19b13ed40131d4</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a23685a8090000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>incident</table>
+<target_name>Record Validation</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>00892b5f48f09f109b94a9dc090ab14b</update_guid>
+<update_guid_history>00892b5f48f09f109b94a9dc090ab14b:-2017091646</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_961e63dbc3f09f106c19b13ed4013185</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Insert a record into 'incident' with the following values:
+Short description = [atf] resolve
+Confirm the record was successfully inserted</description><display_name>Record Insert</display_name><inputs/><mugshots_cache_json/><notes/><order>1</order><step_config display_value="Record Insert">14872288df60220062fe6c7a4df26319</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:52:03</sys_created_on><sys_id>961e63dbc3f09f106c19b13ed4013185</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Insert</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_961e63dbc3f09f106c19b13ed4013185</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:52:03</sys_updated_on><table>incident</table><test display_value="ICC ATF 4 Resolve needs notes">8ffd6f57c3349f106c19b13ed4013110</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=961e63dbc3f09f106c19b13ed4013185"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>961e63dbc3f09f106c19b13ed4013185</document_key><order>400</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:52:03</sys_created_on><sys_id>385e635fc3f09f106c19b13ed40131cc</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:52:03</sys_updated_on><value>short_description=[atf] resolve^EQ</value><variable display_value="Field values">dd54cf535320220002c6435723dc34fd</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>961e63dbc3f09f106c19b13ed4013185</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:52:03</sys_created_on><sys_id>785e635fc3f09f106c19b13ed40131cb</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:52:03</sys_updated_on><value>record_successfully_inserted</value><variable display_value="Assert type">9024a37f671003007ba405225685efe5</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>961e63dbc3f09f106c19b13ed4013185</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:52:03</sys_created_on><sys_id>bc5e635fc3f09f106c19b13ed40131cb</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:52:03</sys_updated_on><value>1</value><variable display_value="Enforce security">e6e3c7535320220002c6435723dc3496</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>961e63dbc3f09f106c19b13ed4013185</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:52:03</sys_created_on><sys_id>f05e635fc3f09f106c19b13ed40131cc</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:52:03</sys_updated_on><value>incident</value><variable display_value="Table">90144b535320220002c6435723dc3488</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="table=var__m_atf_input_variable_14872288df60220062fe6c7a4df26319^id=961e63dbc3f09f106c19b13ed4013185"/></record_update>]]></payload>
+<payload_hash>-1389180574</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>87933f5fc3349f106c19b13ed40131d5</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a23698f60e0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>incident</table>
+<target_name>Record Insert</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>f85e635fe8f09f109242188f22b923cf</update_guid>
+<update_guid_history>f85e635fe8f09f109242188f22b923cf:-1389180574</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_f4cde31fc3f09f106c19b13ed401312b</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Validate record from table 'problem' matches the following condition:
+State = New
+With a failure timeout of 5 Seconds</description><display_name>Record Validation</display_name><inputs/><inputs/><mugshots_cache_json/><notes/><order>2</order><step_config display_value="Record Validation">1f39a288df60220062fe6c7a4df2639d</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>f4cde31fc3f09f106c19b13ed401312b</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Validation</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_f4cde31fc3f09f106c19b13ed401312b</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><table>problem</table><test display_value="ICC ATF 3 New problem">da892b5fc3f09f106c19b13ed401317b</test><timeout>1970-01-01 00:00:05</timeout><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=f4cde31fc3f09f106c19b13ed401312b"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f4cde31fc3f09f106c19b13ed401312b</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>18fdab57c3349f106c19b13ed4013143</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><value>record_validated</value><variable display_value="Assert type">67400008676003007ba405225685efa4</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f4cde31fc3f09f106c19b13ed401312b</document_key><order>300</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>1cfdab57c3349f106c19b13ed4013144</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><value>state=101^EQ</value><variable display_value="Field values">ff6e125353a0220002c6435723dc3442</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f4cde31fc3f09f106c19b13ed401312b</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>5cfdab57c3349f106c19b13ed4013143</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><value/><variable display_value="Record">52ed1e5b5360220002c6435723dc3421</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f4cde31fc3f09f106c19b13ed401312b</document_key><order>10</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>90fdab57c3349f106c19b13ed4013144</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><value>1</value><variable display_value="Enforce security">cbddfa135320220002c6435723dc3415</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>f4cde31fc3f09f106c19b13ed401312b</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>d4fdab57c3349f106c19b13ed4013144</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><value>problem</value><variable display_value="Table">6aad5a575360220002c6435723dc34b0</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="id=f4cde31fc3f09f106c19b13ed401312b"/><sys_element_mapping action="INSERT_OR_UPDATE"><field>enforce_security</field><id>f4cde31fc3f09f106c19b13ed401312b</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>10fdab57c3349f106c19b13ed4013143</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>field_values</field><id>f4cde31fc3f09f106c19b13ed401312b</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>54fdab57c3349f106c19b13ed4013143</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>record_id</field><id>f4cde31fc3f09f106c19b13ed401312b</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:50:23</sys_created_on><sys_id>d8fdab57c3349f106c19b13ed4013142</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:50:23</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value>{{step['7ea9ef1bc3f09f106c19b13ed40131d2'].record_id}}</value></sys_element_mapping></record_update>]]></payload>
+<payload_hash>1694200238</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>87937793c3749f106c19b13ed401319d</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a236976eaa0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>problem</table>
+<target_name>Record Validation</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>d4fdab57fa349f1007ed859175d23348</update_guid>
+<update_guid_history>d4fdab57fa349f1007ed859175d23348:1694200238</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_da892b5fc3f09f106c19b13ed401317b</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test"><sys_atf_test action="INSERT_OR_UPDATE"><active>true</active><copied_from/><description/><enable_parameterized_testing>false</enable_parameterized_testing><fail_on_server_error>true</fail_on_server_error><name>ICC ATF 3 New problem</name><parameters/><remember/><sn_atf_tg_generated>false</sn_atf_tg_generated><sys_class_name>sys_atf_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:31:22</sys_created_on><sys_id>da892b5fc3f09f106c19b13ed401317b</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ICC ATF 3 New problem</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_da892b5fc3f09f106c19b13ed401317b</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:31:22</sys_updated_on><test_origin>manual</test_origin></sys_atf_test><sys_variable_value action="delete_multiple" query="document_key=da892b5fc3f09f106c19b13ed401317b"/></record_update>]]></payload>
+<payload_hash>593465287</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>8b937793c3749f106c19b13ed401319e</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2368606180000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>ICC ATF 3 New problem</target_name>
+<type>Test</type>
+<update_domain>global</update_domain>
+<update_guid>b999eb5fa4f09f105463c263738a8440</update_guid>
+<update_guid_history>b999eb5fa4f09f105463c263738a8440:593465287</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_suite_test_de6fefd7c3349f106c19b13ed401317a</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order>4</order><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:57:03</sys_created_on><sys_id>de6fefd7c3349f106c19b13ed401317a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>8ffd6f57c3349f106c19b13ed4013110</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_suite_test_de6fefd7c3349f106c19b13ed401317a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:57:03</sys_updated_on><test display_value="ICC ATF 4 Resolve needs notes">8ffd6f57c3349f106c19b13ed4013110</test><test_suite display_value="ICC Test Suite">80ee2bd7c3349f106c19b13ed401315f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+<payload_hash>1914628595</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>8f937793c3749f106c19b13ed401319f</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369d8ace0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>8ffd6f57c3349f106c19b13ed4013110</target_name>
+<type>Test Suite Test</type>
+<update_domain>global</update_domain>
+<update_guid>027fab1bf6349f10571b59e21520f5bb</update_guid>
+<update_guid_history>027fab1bf6349f10571b59e21520f5bb:1914628595</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_suite_test_fbfe2fd7c3349f106c19b13ed40131a2</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite_test"><sys_atf_test_suite_test action="INSERT_OR_UPDATE"><abort_on_failure>false</abort_on_failure><order>1</order><sys_class_name>sys_atf_test_suite_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:55:23</sys_created_on><sys_id>fbfe2fd7c3349f106c19b13ed40131a2</sys_id><sys_mod_count>0</sys_mod_count><sys_name>7957e75bc3f09f106c19b13ed4013112</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_suite_test_fbfe2fd7c3349f106c19b13ed40131a2</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:55:23</sys_updated_on><test display_value="ICC ATF 1 Critical priority">7957e75bc3f09f106c19b13ed4013112</test><test_suite display_value="ICC Test Suite">80ee2bd7c3349f106c19b13ed401315f</test_suite></sys_atf_test_suite_test></record_update>]]></payload>
+<payload_hash>774158590</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>c3937793c3749f106c19b13ed40131a0</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369c01010000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>7957e75bc3f09f106c19b13ed4013112</target_name>
+<type>Test Suite Test</type>
+<update_domain>global</update_domain>
+<update_guid>611fefd7c0349f102bcdabd52da16a2d</update_guid>
+<update_guid_history>611fefd7c0349f102bcdabd52da16a2d:774158590</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_7838eb5bc3f09f106c19b13ed40131f1</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Validate record from table 'incident' matches the following condition:
+Priority = 1 - Critical
+With a failure timeout of 5 Seconds</description><display_name>Record Validation</display_name><inputs/><inputs/><mugshots_cache_json/><notes/><order>2</order><step_config display_value="Record Validation">1f39a288df60220062fe6c7a4df2639d</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>7838eb5bc3f09f106c19b13ed40131f1</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Validation</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_7838eb5bc3f09f106c19b13ed40131f1</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><table>incident</table><test display_value="ICC ATF 1 Critical priority">7957e75bc3f09f106c19b13ed4013112</test><timeout>1970-01-01 00:00:05</timeout><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=7838eb5bc3f09f106c19b13ed40131f1"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7838eb5bc3f09f106c19b13ed40131f1</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>0c78a3dbc3f09f106c19b13ed4013192</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><value/><variable display_value="Record">52ed1e5b5360220002c6435723dc3421</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7838eb5bc3f09f106c19b13ed40131f1</document_key><order>10</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>4078a3dbc3f09f106c19b13ed4013193</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><value>1</value><variable display_value="Enforce security">cbddfa135320220002c6435723dc3415</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7838eb5bc3f09f106c19b13ed40131f1</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>8478a3dbc3f09f106c19b13ed4013193</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><value>incident</value><variable display_value="Table">6aad5a575360220002c6435723dc34b0</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7838eb5bc3f09f106c19b13ed40131f1</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>c478a3dbc3f09f106c19b13ed4013192</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><value>record_validated</value><variable display_value="Assert type">67400008676003007ba405225685efa4</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>7838eb5bc3f09f106c19b13ed40131f1</document_key><order>300</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>c878a3dbc3f09f106c19b13ed4013193</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><value>priority=1^EQ</value><variable display_value="Field values">ff6e125353a0220002c6435723dc3442</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="id=7838eb5bc3f09f106c19b13ed40131f1"/><sys_element_mapping action="INSERT_OR_UPDATE"><field>enforce_security</field><id>7838eb5bc3f09f106c19b13ed40131f1</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>cc78a3dbc3f09f106c19b13ed4013191</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>field_values</field><id>7838eb5bc3f09f106c19b13ed40131f1</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>0478a3dbc3f09f106c19b13ed4013192</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>record_id</field><id>7838eb5bc3f09f106c19b13ed40131f1</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:26:20</sys_created_on><sys_id>8878a3dbc3f09f106c19b13ed4013191</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:26:20</sys_updated_on><table>var__m_atf_input_variable_1f39a288df60220062fe6c7a4df2639d</table><value>{{step['8b87af5bc3f09f106c19b13ed401318c'].record_id}}</value></sys_element_mapping></record_update>]]></payload>
+<payload_hash>1443994601</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>c7933f5fc3349f106c19b13ed40131d4</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2368168cd0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>incident</table>
+<target_name>Record Validation</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>44782bdbb0f09f10c2bf466116e2acaa</update_guid>
+<update_guid_history>44782bdbb0f09f10c2bf466116e2acaa:1443994601</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_step_9a6e6797c3349f106c19b13ed401317a</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_step"><sys_atf_step action="INSERT_OR_UPDATE"><active>true</active><callable_outputs/><copied_from/><description>Update a record in 'incident' with the following values:
+State = Resolved
+Confirm the record was not updated</description><display_name>Record Update</display_name><inputs/><inputs/><mugshots_cache_json/><notes/><order>2</order><step_config display_value="Record Update">17a72288df60220062fe6c7a4df26397</step_config><sys_class_name>sys_atf_step</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>9a6e6797c3349f106c19b13ed401317a</sys_id><sys_mod_count>0</sys_mod_count><sys_name>Record Update</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_step_9a6e6797c3349f106c19b13ed401317a</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><table>incident</table><test display_value="ICC ATF 4 Resolve needs notes">8ffd6f57c3349f106c19b13ed4013110</test><timeout/><warning_message/></sys_atf_step><sys_variable_value action="delete_multiple" query="document_key=9a6e6797c3349f106c19b13ed401317a"/><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>9a6e6797c3349f106c19b13ed401317a</document_key><order>200</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>04be2f57c3349f106c19b13ed40131e7</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><value>incident</value><variable display_value="Table">53fb0f535320220002c6435723dc34ec</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>9a6e6797c3349f106c19b13ed401317a</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>44be2f57c3349f106c19b13ed40131e6</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><value>record_not_updated</value><variable display_value="Assert type">334b7bb7675003007ba405225685ef72</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>9a6e6797c3349f106c19b13ed401317a</document_key><order>400</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>48be2f57c3349f106c19b13ed40131e7</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><value>state=6^EQ</value><variable display_value="Field values">bc4c43935320220002c6435723dc34a2</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>9a6e6797c3349f106c19b13ed401317a</document_key><order>300</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>88be2f57c3349f106c19b13ed40131e6</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><value/><variable display_value="Record">501c8f535320220002c6435723dc34da</variable></sys_variable_value><sys_variable_value action="INSERT_OR_UPDATE"><document>sys_atf_step</document><document_key>9a6e6797c3349f106c19b13ed401317a</document_key><order>100</order><sys_class_name>sys_variable_value</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>ccbe2f57c3349f106c19b13ed40131e6</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><value>1</value><variable display_value="Enforce security">46dbcb535320220002c6435723dc3409</variable></sys_variable_value><sys_element_mapping action="delete_multiple" query="id=9a6e6797c3349f106c19b13ed401317a"/><sys_element_mapping action="INSERT_OR_UPDATE"><field>field_values</field><id>9a6e6797c3349f106c19b13ed401317a</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>80be2f57c3349f106c19b13ed40131e6</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><table>var__m_atf_input_variable_17a72288df60220062fe6c7a4df26397</table><value/></sys_element_mapping><sys_element_mapping action="INSERT_OR_UPDATE"><field>record_id</field><id>9a6e6797c3349f106c19b13ed401317a</id><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:53:38</sys_created_on><sys_id>4cbe2f57c3349f106c19b13ed40131e5</sys_id><sys_mod_count>0</sys_mod_count><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:53:38</sys_updated_on><table>var__m_atf_input_variable_17a72288df60220062fe6c7a4df26397</table><value>{{step['961e63dbc3f09f106c19b13ed4013185'].record_id}}</value></sys_element_mapping></record_update>]]></payload>
+<payload_hash>1524455858</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>cb933f5fc3349f106c19b13ed40131d5</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369a69020000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table>incident</table>
+<target_name>Record Update</target_name>
+<type>Test Step</type>
+<update_domain>global</update_domain>
+<update_guid>4cbea3d7c7349f1002f43fb8370503d4</update_guid>
+<update_guid_history>4cbea3d7c7349f1002f43fb8370503d4:1524455858</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_7957e75bc3f09f106c19b13ed4013112</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test"><sys_atf_test action="INSERT_OR_UPDATE"><active>true</active><copied_from/><description/><enable_parameterized_testing>false</enable_parameterized_testing><fail_on_server_error>true</fail_on_server_error><name>ICC ATF 1 Critical priority</name><parameters/><remember/><sn_atf_tg_generated>false</sn_atf_tg_generated><sys_class_name>sys_atf_test</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:21:48</sys_created_on><sys_id>7957e75bc3f09f106c19b13ed4013112</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ICC ATF 1 Critical priority</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_7957e75bc3f09f106c19b13ed4013112</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:21:48</sys_updated_on><test_origin>manual</test_origin></sys_atf_test><sys_variable_value action="delete_multiple" query="document_key=7957e75bc3f09f106c19b13ed4013112"/></record_update>]]></payload>
+<payload_hash>616804359</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>cb937793c3749f106c19b13ed401319d</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2367d43e10000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>ICC ATF 1 Critical priority</target_name>
+<type>Test</type>
+<update_domain>global</update_domain>
+<update_guid>b567ab9789f09f1070c4c180b49b433b</update_guid>
+<update_guid_history>b567ab9789f09f1070c4c180b49b433b:616804359</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+<sys_update_xml action="INSERT_OR_UPDATE">
+<action>INSERT_OR_UPDATE</action>
+<application display_value="Global">global</application>
+<category>customer</category>
+<comments/>
+<name>sys_atf_test_suite_80ee2bd7c3349f106c19b13ed401315f</name>
+<payload><![CDATA[<?xml version="1.0" encoding="UTF-8"?><record_update table="sys_atf_test_suite"><sys_atf_test_suite action="INSERT_OR_UPDATE"><active>true</active><description/><input_filter/><name>ICC Test Suite</name><parent/><sn_atf_tg_generated>false</sn_atf_tg_generated><sys_class_name>sys_atf_test_suite</sys_class_name><sys_created_by>admin</sys_created_by><sys_created_on>2026-12-02 11:54:41</sys_created_on><sys_id>80ee2bd7c3349f106c19b13ed401315f</sys_id><sys_mod_count>0</sys_mod_count><sys_name>ICC Test Suite</sys_name><sys_package display_value="Global" source="global">global</sys_package><sys_policy/><sys_scope display_value="Global">global</sys_scope><sys_update_name>sys_atf_test_suite_80ee2bd7c3349f106c19b13ed401315f</sys_update_name><sys_updated_by>admin</sys_updated_by><sys_updated_on>2026-12-02 11:54:41</sys_updated_on></sys_atf_test_suite></record_update>]]></payload>
+<payload_hash>-1826270043</payload_hash>
+<remote_update_set display_value="ICC ATF">4b933f5fc3349f106c19b13ed40131d2</remote_update_set>
+<replace_on_upgrade>false</replace_on_upgrade>
+<sys_created_by>admin</sys_created_by>
+<sys_created_on>2026-12-02 12:15:09</sys_created_on>
+<sys_id>cf937793c3749f106c19b13ed401319e</sys_id>
+<sys_mod_count>0</sys_mod_count>
+<sys_recorded_at>1a2369b5f1c0000001</sys_recorded_at>
+<sys_updated_by>admin</sys_updated_by>
+<sys_updated_on>2026-12-02 12:15:09</sys_updated_on>
+<table/>
+<target_name>ICC Test Suite</target_name>
+<type>Test Suite</type>
+<update_domain>global</update_domain>
+<update_guid>57ee675b4cf09f10f2d631713fe5ab91</update_guid>
+<update_guid_history>57ee675b4cf09f10f2d631713fe5ab91:-1826270043</update_guid_history>
+<update_set display_value=""/>
+<view/>
+</sys_update_xml>
+</unload>

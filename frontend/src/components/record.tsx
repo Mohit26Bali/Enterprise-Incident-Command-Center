@@ -1,7 +1,7 @@
 import { Link as RouterLink } from 'react-router-dom';
 import type { ReactNode } from 'react';
 import { Box, Typography } from '@mui/material';
-import { INK, NAVY_LIGHT, PALETTE, STRIP } from '../theme';
+import { ACCENT, INK, LINE, PAGE, PALETTE } from '../theme';
 
 /**
  * The strip on top of a record page: the record type and number on the left, the actions on the right.
@@ -18,9 +18,8 @@ export function RecordHeader({ kind, title, back, actions }: { kind: string; tit
         alignItems: 'center',
         gap: 1.5,
         flexWrap: 'wrap',
-        px: 2,
-        py: 1,
-        bgcolor: STRIP,
+        py: 1.5,
+        bgcolor: PAGE,
         borderBottom: 1,
         borderColor: 'divider',
       }}
@@ -30,7 +29,7 @@ export function RecordHeader({ kind, title, back, actions }: { kind: string; tit
         <Typography variant="caption" color="text.secondary" sx={{ display: 'block', lineHeight: 1.2 }}>
           {kind}
         </Typography>
-        <Typography variant="subtitle1" component="h1" sx={{ lineHeight: 1.2, fontWeight: 700 }}>
+        <Typography variant="h5" component="h1">
           {title}
         </Typography>
       </Box>
@@ -56,23 +55,21 @@ export function FormRow({ label, children, wide = false, stacked = false }: { la
         gridColumn: wide ? { md: '1 / -1' } : undefined,
       }}
     >
-      <Typography color="text.secondary" sx={{ textAlign: stacked ? 'left' : { sm: 'right' }, pt: stacked ? 0 : '6px', fontSize: stacked ? 13 : undefined }}>
+      <Typography color="text.secondary" sx={{ pt: stacked ? 0 : '6px', fontSize: stacked ? 13 : 14 }}>
         {label}
       </Typography>
-      <Box sx={{ minHeight: 32, py: '6px', px: 1.25, bgcolor: '#eef5f9', border: 1, borderColor: 'divider', borderRadius: 1, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{children}</Box>
+      <Box sx={{ minHeight: 32, py: '6px', borderBottom: 1, borderColor: 'divider', fontWeight: 500, whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>{children}</Box>
     </Box>
   );
 }
 
 /**
- * The status as a row of arrows, like the state bar of a record: finished steps light green, the current step solid green,
- * the next ones grey. It only shows where the record is; the buttons in the header move it.
+ * The status as a row of steps: the bar above each step shows how far the record has come, the current step is named in bold.
+ * It only shows where the record is; the buttons in the header move it.
  */
 export function StatusBar({ steps, active }: { steps: { key: string; label: string }[]; active: number }) {
-  const arrow = (first: boolean, last: boolean) =>
-    `polygon(0 0, ${last ? '100%' : 'calc(100% - 16px)'} 0, 100% 50%, ${last ? '100%' : 'calc(100% - 16px)'} 100%, 0 100%${first ? '' : ', 16px 50%'})`;
   return (
-    <Box role="list" aria-label="Status" sx={{ display: 'flex', gap: '2px', px: 3, pt: 2 }}>
+    <Box role="list" aria-label="Status" sx={{ display: 'flex', gap: 1, px: 3, pt: 3 }}>
       {steps.map((s, i) => {
         const current = i === active;
         const done = i < active;
@@ -81,15 +78,16 @@ export function StatusBar({ steps, active }: { steps: { key: string; label: stri
             key={s.key}
             role="listitem"
             aria-current={current ? 'step' : undefined}
+            title={s.label}
             sx={{
               flex: 1,
-              py: 1.25,
-              px: 3,
-              textAlign: 'center',
+              minWidth: 0,
+              pt: 1,
+              borderTop: '4px solid',
+              borderColor: current ? ACCENT : done ? PALETTE.paleSky2 : LINE,
+              fontSize: 13,
               fontWeight: current ? 700 : 500,
-              color: current ? '#fff' : INK,
-              bgcolor: current ? 'primary.main' : done ? PALETTE.paleSky2 : STRIP,
-              clipPath: arrow(i === 0, i === steps.length - 1),
+              color: current ? INK : 'text.secondary',
               whiteSpace: 'nowrap',
               overflow: 'hidden',
               textOverflow: 'ellipsis',
@@ -104,7 +102,7 @@ export function StatusBar({ steps, active }: { steps: { key: string; label: stri
 }
 
 /** The colour of the bar on the left of an activity entry: yellow for an internal work note, dark for a comment, light for the system. */
-const ENTRY_BAR = { note: '#f2c200', comment: NAVY_LIGHT, system: PALETTE.steelBlue } as const;
+const ENTRY_BAR = { note: '#d39b00', comment: ACCENT, system: PALETTE.steelBlue } as const;
 
 /**
  * One entry of an activity stream (comments of an incident, timeline of a major incident): who, what kind, when, and the text.
@@ -112,7 +110,7 @@ const ENTRY_BAR = { note: '#f2c200', comment: NAVY_LIGHT, system: PALETTE.steelB
  */
 export function ActivityEntry({ author, label, time, kind, extra, children }: { author: string; label: string; time: string; kind: keyof typeof ENTRY_BAR; extra?: ReactNode; children: ReactNode }) {
   return (
-    <Box sx={{ border: 1, borderColor: 'divider', borderLeft: `4px solid ${ENTRY_BAR[kind]}`, borderRadius: 1, p: 1.5, bgcolor: '#fff' }}>
+    <Box sx={{ border: 1, borderColor: 'divider', borderLeft: `3px solid ${ENTRY_BAR[kind]}`, borderRadius: 1, p: 2, bgcolor: '#fff' }}>
       <Box sx={{ display: 'flex', alignItems: 'center', gap: 1, flexWrap: 'wrap', mb: 0.5 }}>
         <Typography variant="subtitle2" sx={{ mr: 'auto' }}>
           {author}

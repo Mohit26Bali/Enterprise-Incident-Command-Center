@@ -28,6 +28,6 @@ export function useNames() {
   return {
     loading: teams.isLoading || users.isLoading,
     teamName: (id?: number | null): string => (id == null ? 'No team' : (teams.data?.find((t) => t.id === id)?.name ?? `Team ${id}`)),
-    userName: (id?: number | null): string => (id == null ? 'Nobody' : (users.data?.find((u) => u.id === id)?.fullName ?? `User ${id}`)),
+    userName: (id?: number | null): string => (id == null ? 'Nobody' : id === 0 ? 'ServiceNow' : (users.data?.find((u) => u.id === id)?.fullName ?? `User ${id}`)),
   };
 }

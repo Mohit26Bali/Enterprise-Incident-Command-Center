@@ -2,8 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { Alert, Box, Button, LinearProgress, Paper, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
 import { useDashboardSummary, useTrends, type DashboardSummary } from '../../api/dashboard';
 import { ErrorAlert, formatDateTime } from '../../components/common';
-import { HeroIllustration } from '../../components/illustrations';
-import { NAVY, PALETTE } from '../../theme';
+import { ACCENT, LINE } from '../../theme';
 
 /** The small round "i" next to a card title: says where the numbers come from. */
 function Info({ text }: { text: string }) {
@@ -22,7 +21,7 @@ const PART_NAME = { incidents: 'Incident service', majorIncidents: 'Major Incide
 function Figure({ label, value, emphasis = false }: { label: string; value: number; emphasis?: boolean }) {
   return (
     <Box>
-      <Typography variant="h3" component="div" sx={{ fontWeight: 400 }} color={emphasis && value > 0 ? 'error.main' : 'text.primary'}>
+      <Typography variant="h3" component="div" sx={{ fontSize: '2rem', lineHeight: 1.2 }} color={emphasis && value > 0 ? 'error.main' : 'text.primary'}>
         {value}
       </Typography>
       <Typography variant="caption" color="text.secondary">
@@ -35,7 +34,7 @@ function Figure({ label, value, emphasis = false }: { label: string; value: numb
 /** A card for one service. When its part is missing the card says so; the other cards stay filled. */
 function Card({ title, part, source, children }: { title: string; part: keyof typeof PART_NAME; source: string; children: ReactNode }) {
   return (
-    <Paper sx={{ p: 2.5, borderTop: 3, borderTopColor: 'primary.main', boxShadow: '0 4px 14px rgba(48,65,75,0.06)' }} aria-label={title}>
+    <Paper sx={{ p: 3 }} aria-label={title}>
       <Stack direction="row" spacing={1} sx={{ alignItems: 'center', mb: 1.5 }}>
         <Typography variant="h6" component="h2" sx={{ mr: 'auto' }}>
           {title}
@@ -51,7 +50,7 @@ function Card({ title, part, source, children }: { title: string; part: keyof ty
   );
 }
 
-/** "New: 2 · In progress: 3": the breakdown of a count map, in a fixed order, plus anything else the server sent. */
+/** The breakdown of a count map, in a fixed order (plus anything else the server sent): label, count, and a bar to compare. */
 function Breakdown({ counts, order, labels }: { counts: Record<string, number>; order: string[]; labels: Record<string, string> }) {
   const keys = [...new Set([...order, ...Object.keys(counts)])].filter((k) => counts[k] !== undefined);
   if (keys.length === 0) {
@@ -61,10 +60,23 @@ function Breakdown({ counts, order, labels }: { counts: Record<string, number>; 
       </Typography>
     );
   }
+  const max = Math.max(1, ...keys.map((k) => counts[k]));
   return (
-    <Typography variant="body2" color="text.secondary">
-      {keys.map((k) => `${labels[k] ?? k}: ${counts[k]}`).join('  ·  ')}
-    </Typography>
+    <Box sx={{ borderTop: 1, borderColor: 'divider', pt: 1.5 }}>
+      {keys.map((k) => (
+        <Box key={k} sx={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1.3fr) minmax(0, 1fr) 40px', alignItems: 'center', gap: 1.5, py: 0.5 }}>
+          <Typography variant="body2" noWrap title={labels[k] ?? k}>
+            {labels[k] ?? k}
+          </Typography>
+          <Box aria-hidden sx={{ height: 6, borderRadius: 3, bgcolor: LINE, overflow: 'hidden' }}>
+            <Box sx={{ height: '100%', width: `${(counts[k] / max) * 100}%`, bgcolor: ACCENT, borderRadius: 3 }} />
+          </Box>
+          <Typography variant="body2" sx={{ textAlign: 'right', fontWeight: 600 }}>
+            {counts[k]}
+          </Typography>
+        </Box>
+      ))}
+    </Box>
   );
 }
 
@@ -145,15 +157,15 @@ function TrendChart({ days }: { days: 7 | 30 }) {
   const trends = useTrends(days);
   const daily = trends.data?.daily ?? [];
   const max = Math.max(1, ...daily.flatMap((d) => [d.created, d.resolved]));
-  const HEIGHT = 140;
+  const HEIGHT = 160;
   return (
-    <Paper sx={{ p: 2.5 }} aria-label="Trend">
+    <Paper sx={{ p: 3 }} aria-label="Trend">
       <Stack direction="row" spacing={2} sx={{ alignItems: 'center', mb: 2, flexWrap: 'wrap' }} useFlexGap>
         <Typography variant="h6" component="h2" sx={{ mr: 'auto' }}>
           Incidents per day
         </Typography>
         <Legend color="primary.main" label="Created" />
-        <Legend color="success.main" label="Resolved" />
+        <Legend color="#9aa3a8" label="Resolved" />
       </Stack>
       <ErrorAlert error={trends.error} />
       {trends.isFetching && <LinearProgress sx={{ mb: 1 }} />}
@@ -163,9 +175,9 @@ function TrendChart({ days }: { days: 7 | 30 }) {
             <Box key={d.date} sx={{ flex: 1, minWidth: 0, textAlign: 'center' }} title={`${d.date}: ${d.created} created, ${d.resolved} resolved`}>
               <Box sx={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'center', gap: '2px', height: HEIGHT }}>
                 <Bar value={d.created} max={max} height={HEIGHT} color="primary.main" />
-                <Bar value={d.resolved} max={max} height={HEIGHT} color="success.main" />
+                <Bar value={d.resolved} max={max} height={HEIGHT} color="#9aa3a8" />
               </Box>
-              <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', fontSize: days === 7 ? 12 : 9 }}>
+              <Typography variant="caption" color="text.secondary" noWrap sx={{ display: 'block', fontSize: 13, visibility: days === 7 || Number(d.date.slice(8)) % 5 === 0 ? 'visible' : 'hidden', overflow: 'visible' }}>
                 {days === 7 ? d.date.slice(5) : d.date.slice(8)}
               </Typography>
             </Box>
@@ -186,22 +198,17 @@ export function DashboardPage() {
   const [days, setDays] = useState<7 | 30>(7);
 
   return (
-    <Stack spacing={2}>
-      <Box sx={{ px: 3, py: 3, borderRadius: 2, color: '#fff', display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 3, overflow: 'hidden', background: `radial-gradient(circle at 90% 30%, rgba(124,152,179,0.5) 0%, rgba(124,152,179,0) 40%), linear-gradient(120deg, ${NAVY} 0%, ${PALETTE.blueSlate2} 100%)` }}>
-        <Box>
-          <Typography variant="h4" component="h1" sx={{ fontWeight: 700 }}>
+    <Stack spacing={3}>
+      <Box sx={{ display: 'flex', alignItems: 'flex-end', gap: 2, flexWrap: 'wrap' }}>
+        <Box sx={{ mr: 'auto' }}>
+          <Typography variant="h4" component="h1">
             Dashboard
           </Typography>
-          <Typography sx={{ color: PALETTE.paleSky }}>Where the incidents, major incidents and problems stand right now.</Typography>
+          <Typography color="text.secondary">Where the incidents, major incidents and problems stand right now.</Typography>
+          <Typography variant="caption" color="text.secondary" data-testid="updated" component="div" sx={{ mt: 0.5, minHeight: 20 }}>
+            {summary.dataUpdatedAt ? `Updated ${formatDateTime(new Date(summary.dataUpdatedAt).toISOString())}. Refreshes every 30 seconds.` : ''}
+          </Typography>
         </Box>
-        <Box sx={{ display: { xs: 'none', md: 'block' }, my: -2 }}>
-          <HeroIllustration width={220} />
-        </Box>
-      </Box>
-      <Stack direction="row" spacing={2} sx={{ alignItems: 'center', flexWrap: 'wrap', justifyContent: 'flex-end' }} useFlexGap>
-        <Typography variant="caption" color="text.secondary" data-testid="updated">
-          {summary.dataUpdatedAt ? `Updated ${formatDateTime(new Date(summary.dataUpdatedAt).toISOString())}. Refreshes every 30 seconds.` : ''}
-        </Typography>
         <ToggleButtonGroup exclusive size="small" value={days} aria-label="Trend period" onChange={(_, v: 7 | 30 | null) => v && setDays(v)}>
           <ToggleButton value={7}>7 days</ToggleButton>
           <ToggleButton value={30}>30 days</ToggleButton>
@@ -209,7 +216,7 @@ export function DashboardPage() {
         <Button variant="outlined" onClick={() => summary.refetch()} disabled={summary.isFetching}>
           Refresh
         </Button>
-      </Stack>
+      </Box>
 
       {summary.isLoading && <LinearProgress />}
       <ErrorAlert error={summary.error} />

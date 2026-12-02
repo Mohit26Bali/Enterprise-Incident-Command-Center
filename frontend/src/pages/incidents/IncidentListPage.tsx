@@ -22,7 +22,7 @@ import {
 import { useIncidents, type IncidentScope, type IncidentState } from '../../api/incidents';
 import { useNames } from '../../api/lookups';
 import { useAuth } from '../../auth/AuthContext';
-import { ErrorAlert, PriorityDot, formatDateTime, timeAgo } from '../../components/common';
+import { ErrorAlert, PriorityDot, StateChip, formatDateTime, timeAgo } from '../../components/common';
 import { Breadcrumb } from '../../components/record';
 import { PRIORITY_LABEL } from './rules';
 import { STRIP } from '../../theme';
@@ -120,7 +120,7 @@ export function IncidentListPage() {
                         {incident.priority} - {PRIORITY_LABEL[incident.priority] ?? ''}
                       </Typography>
                     </TableCell>
-                    <TableCell>{STATE_LABEL[incident.state]}</TableCell>
+                    <TableCell><StateChip state={incident.state} /></TableCell>
                     <TableCell title={formatDateTime(incident.updatedAt)}>{timeAgo(incident.updatedAt)}</TableCell>
                   </TableRow>
                 ))}
@@ -165,7 +165,7 @@ export function IncidentListPage() {
         )}
       </Stack>
 
-      <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ alignItems: { md: 'center' }, bgcolor: STRIP, px: 2, py: 1, border: 1, borderColor: 'divider', borderRadius: 1 }}>
+      <Stack direction={{ xs: 'column', md: 'row' }} spacing={2} sx={{ alignItems: { md: 'center' }, bgcolor: STRIP, border: 1, borderColor: 'divider', borderRadius: 1.5, px: 2, py: 1.5 }}>
         {scopes.length > 1 && (
           <ToggleButtonGroup
             exclusive
@@ -234,16 +234,16 @@ export function IncidentListPage() {
                       {incident.number}
                     </RouterLink>
                   </TableCell>
-                  <TableCell>{formatDateTime(incident.createdAt)}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap', color: 'text.secondary', fontSize: 13 }}>{formatDateTime(incident.createdAt).slice(0, 16)}</TableCell>
                   <TableCell sx={{ minWidth: 260, maxWidth: 380 }}>{incident.shortDescription}</TableCell>
                   <TableCell>
                     <PriorityDot priority={incident.priority} />
                   </TableCell>
-                  <TableCell>{STATE_LABEL[incident.state]}</TableCell>
+                  <TableCell><StateChip state={incident.state} /></TableCell>
                   <TableCell>{incident.category}</TableCell>
                   <TableCell>{teamName(incident.assignedTeamId)}</TableCell>
                   <TableCell>{incident.assignedToId == null ? '(empty)' : userName(incident.assignedToId)}</TableCell>
-                  <TableCell>{formatDateTime(incident.updatedAt)}</TableCell>
+                  <TableCell sx={{ whiteSpace: 'nowrap', color: 'text.secondary', fontSize: 13 }} title={formatDateTime(incident.updatedAt)}>{formatDateTime(incident.updatedAt).slice(0, 16)}</TableCell>
                 </TableRow>
               ))}
               {!incidents.isLoading && rows.length === 0 && (
