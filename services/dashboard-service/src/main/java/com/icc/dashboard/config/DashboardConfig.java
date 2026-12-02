@@ -1,7 +1,6 @@
 package com.icc.dashboard.config;
 
 import io.github.resilience4j.circuitbreaker.CircuitBreakerConfig;
-import io.github.resilience4j.timelimiter.TimeLimiterConfig;
 import org.springframework.cloud.circuitbreaker.resilience4j.Resilience4JCircuitBreakerFactory;
 import org.springframework.cloud.circuitbreaker.resilience4j.Resilience4JConfigBuilder;
 import org.springframework.cloud.client.circuitbreaker.Customizer;
@@ -19,7 +18,7 @@ public class DashboardConfig {
     /**
      * The same settings for the three circuit breakers (D10).
      * After 5 calls with half of them failing the breaker opens for 10 seconds, so a service
-     * that is down is not asked again for every request. A call that takes over 10 seconds counts as failed (the numbers come from ServiceNow).
+     * that is down is not asked again for every request. The time limit of a call is in application.yml (resilience4j.timelimiter).
      */
     @Bean
     public Customizer<Resilience4JCircuitBreakerFactory> circuitBreakerSettings() {
@@ -29,9 +28,6 @@ public class DashboardConfig {
                         .minimumNumberOfCalls(5)
                         .failureRateThreshold(50)
                         .waitDurationInOpenState(Duration.ofSeconds(10))
-                        .build())
-                .timeLimiterConfig(TimeLimiterConfig.custom()
-                        .timeoutDuration(Duration.ofSeconds(10))
                         .build())
                 .build());
     }

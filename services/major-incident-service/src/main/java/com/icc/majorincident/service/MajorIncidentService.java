@@ -1,6 +1,7 @@
 package com.icc.majorincident.service;
 
 import com.icc.common.audit.AuditService;
+import com.icc.common.cache.RememberedValue;
 import com.icc.common.error.ApiException;
 import com.icc.common.error.BadRequestException;
 import com.icc.common.error.ConflictException;
@@ -29,8 +30,11 @@ import com.icc.majorincident.itsm.MajorIncidentStore.PageResult;
 import com.icc.majorincident.itsm.MajorIncidentStore.TimelineRecord;
 import com.icc.servicenow.ServiceNowException;
 import feign.FeignException;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -68,6 +72,9 @@ public class MajorIncidentService {
     private final AuditService auditService;
     private final Map<String, Long> incidentIdBySysId = new ConcurrentHashMap<>();
 
+    /** The counts of ServiceNow for the dashboard, which gives up on a slow answer: the last one is returned while a new one is fetched. */
+    private final RememberedValue<Map<MajorIncidentStatus, Long>> counts;
+
     public MajorIncidentService(MajorIncidentStore store, MajorIncidentRefService refs, MajorPeople people,
                                           IncidentClient incidentClient, AuditService auditService) {
         this.store = store;
@@ -75,6 +82,13 @@ public class MajorIncidentService {
         this.people = people;
         this.incidentClient = incidentClient;
         this.auditService = auditService;
+        this.counts = new RememberedValue<>("major-incident-counts", () -> servicenow(store::countByStatus), Duration.ofSeconds(15), Duration.ofMinutes(5));
+    }
+
+    /** Asks ServiceNow for the counts when the service has started, so that the first dashboard does not wait for it. */
+    @EventListener(ApplicationReadyEvent.class)
+    public void warmUp() {
+        counts.refreshInBackground();
     }
 
     // ------------------------------------------------------------ declare, list, get
@@ -105,6 +119,7 @@ public class MajorIncidentService {
             return null;
         });
 
+        counts.forget();
         auditService.record(caller.userId(), "MAJOR_INCIDENT_DECLARED", "MAJOR_INCIDENT", ref.getId(),
                 "Incident " + incident.number() + ", commander " + request.commanderId());
         return respond(new Held(ref, record));
@@ -177,6 +192,7 @@ public class MajorIncidentService {
             noteQuietly(held.record().sysId(), author, "The change to " + requested + " was refused: " + refusal.getMessage());
             throw refusal;
         }
+        counts.forget();
         auditService.record(caller.userId(), "MAJOR_INCIDENT_STATUS_CHANGED", "MAJOR_INCIDENT", id, current + " to " + requested);
         return respond(current(id));
     }
@@ -188,12 +204,12 @@ public class MajorIncidentService {
         return new InternalMajorIncidentResponse(held.ref().getId(), incidentId, held.record().summary(), held.record().status().name());
     }
     public MajorIncidentStatsResponse stats() {
-        Map<MajorIncidentStatus, Long> counts = servicenow(store::countByStatus);
+        Map<MajorIncidentStatus, Long> found = counts.get();
         Map<String, Long> byStatus = new LinkedHashMap<>();
         long total = 0;
         long active = 0;
         for (MajorIncidentStatus status : MajorIncidentStatus.values()) {
-            Long count = counts.get(status);
+            Long count = found.get(status);
             if (count != null) {
                 byStatus.put(status.name(), count);
                 total += count;

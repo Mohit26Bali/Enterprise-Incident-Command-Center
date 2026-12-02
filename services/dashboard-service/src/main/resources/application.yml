@@ -18,6 +18,14 @@ eureka:
     service-url:
       defaultZone: http://localhost:8761/eureka
 
+# How long the dashboard waits for each of its three calls. It must be set here: the library looks in this registry first, and its own
+# default of 1 second would replace a value set in Java (DashboardConfig).
+resilience4j:
+  timelimiter:
+    configs:
+      default:
+        timeout-duration: 10s
+
 management:
   endpoints:
     web:

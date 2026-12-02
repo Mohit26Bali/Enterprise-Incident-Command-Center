@@ -8,6 +8,7 @@ import { ErrorAlert, MajorStatusChip, PriorityChip, StateChip, formatDateTime } 
 import { useMajorIncident } from '../../api/majorIncidents';
 import { ActivityEntry, FormRow, RecordForm, RecordHeader } from '../../components/record';
 import { DeclareDialog } from '../major/DeclareDialog';
+import { noteText } from './noteText';
 import { canDeclare } from '../major/rules';
 import { CancelIncidentDialog, EditDialog, HoldDialog, ReassignDialog, ReopenDialog, ResolveDialog } from './IncidentDialogs';
 import { HOLD_REASON_LABEL, LEVELS, PRIORITY_LABEL, STATE_LABEL, canAccept, canCancel, canClose, canComment, canEdit, canHold, canReassign, canReopen, canResolve, canResume, canWriteWorkNote } from './rules';
@@ -218,7 +219,7 @@ export function IncidentDetailPage() {
                       time={formatDateTime(c.createdAt)}
                       extra={c.type === 'WORK_NOTE' ? <Chip size="small" color="warning" variant="outlined" label="Work note (internal)" /> : undefined}
                     >
-                      {c.body}
+                      {noteText(c.body)}
                     </ActivityEntry>
                   ))}
                 </Stack>

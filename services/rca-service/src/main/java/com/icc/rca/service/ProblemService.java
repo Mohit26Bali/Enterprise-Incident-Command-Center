@@ -1,6 +1,7 @@
 package com.icc.rca.service;
 
 import com.icc.common.audit.AuditService;
+import com.icc.common.cache.RememberedValue;
 import com.icc.common.error.ApiException;
 import com.icc.common.error.BadRequestException;
 import com.icc.common.error.ConflictException;
@@ -44,9 +45,12 @@ import com.icc.servicenow.ServiceNowException;
 import feign.FeignException;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.event.EventListener;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashMap;
@@ -88,10 +92,8 @@ public class ProblemService {
     private final ProblemMapper mapper;
     private final AuditService auditService;
 
-    /** The counts of ServiceNow are remembered for a few seconds: the dashboard asks often and must not wait for ServiceNow each time. */
-    private static final long COUNTS_FRESH_MS = 10_000;
-    private volatile Map<ProblemStatus, Long> cachedCounts;
-    private volatile long cachedAt;
+    /** The counts of ServiceNow for the dashboard, which gives up on a slow answer: the last one is returned while a new one is fetched. */
+    private final RememberedValue<Map<ProblemStatus, Long>> counts;
 
     public ProblemService(ProblemStore store, ProblemRefService refs, ProblemPeople people,
                                     CorrectiveActionRepository actionRepository,
@@ -106,6 +108,13 @@ public class ProblemService {
         this.majorIncidentClient = majorIncidentClient;
         this.mapper = mapper;
         this.auditService = auditService;
+        this.counts = new RememberedValue<>("problem-counts", () -> servicenow(store::countByStatus), Duration.ofSeconds(15), Duration.ofMinutes(5));
+    }
+
+    /** Asks ServiceNow for the counts when the service has started, so that the first dashboard does not wait for it. */
+    @EventListener(ApplicationReadyEvent.class)
+    public void warmUp() {
+        counts.refreshInBackground();
     }
 
     // ------------------------------------------------------------ create, list, get
@@ -312,12 +321,12 @@ public class ProblemService {
     }
 
     public ProblemStatsResponse stats() {
-        Map<ProblemStatus, Long> counts = counts();
+        Map<ProblemStatus, Long> found = counts.get();
         Map<String, Long> byStatus = new LinkedHashMap<>();
         long total = 0;
         long open = 0;
         for (ProblemStatus status : ProblemStatus.values()) {
-            Long count = counts.get(status);
+            Long count = found.get(status);
             if (count != null) {
                 byStatus.put(status.name(), count);
                 total += count;
@@ -331,19 +340,9 @@ public class ProblemService {
 
     // ---- helpers ----
 
-    private Map<ProblemStatus, Long> counts() {
-        Map<ProblemStatus, Long> counts = cachedCounts;
-        if (counts == null || System.currentTimeMillis() - cachedAt > COUNTS_FRESH_MS) {
-            counts = servicenow(store::countByStatus);
-            cachedCounts = counts;
-            cachedAt = System.currentTimeMillis();
-        }
-        return counts;
-    }
-
-    /** ICC's own change shows in the counts at once; a change made in the portal shows within the few seconds above. */
+    /** ICC's own change shows in the counts at once; a change made in the portal shows within about half a minute. */
     private void forgetCounts() {
-        cachedCounts = null;
+        counts.forget();
     }
 
     /** Presses the button in ServiceNow, then does what ICC adds: closes the open corrective actions and writes the audit line. */
