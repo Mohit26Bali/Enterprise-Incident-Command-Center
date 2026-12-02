@@ -1,8 +1,10 @@
 import { useState, type ReactNode } from 'react';
+import { Link as RouterLink } from 'react-router-dom';
 import { Alert, Box, Button, LinearProgress, Paper, Skeleton, Stack, ToggleButton, ToggleButtonGroup, Tooltip, Typography } from '@mui/material';
 import { useDashboardSummary, useTrends, type DashboardSummary } from '../../api/dashboard';
 import { ErrorAlert, LiveDot, formatDateTime } from '../../components/common';
 import { ACCENT, LINE, PRIORITY_COLOR, STATUS_COLOR } from '../../theme';
+import { NeedsAttention } from './NeedsAttention';
 
 /** The small round "i" next to a card title: says where the numbers come from. */
 function Info({ text }: { text: string }) {
@@ -17,17 +19,37 @@ function Info({ text }: { text: string }) {
 
 const PART_NAME = { incidents: 'Incident service', majorIncidents: 'Major Incident service', problems: 'RCA service' };
 
-/** One number with its caption. */
-function Figure({ label, value, emphasis = false, live = false }: { label: string; value: number; emphasis?: boolean; live?: boolean }) {
+/** One headline number. It is a link to the list behind it; when its service did not answer it says so instead of showing a number. */
+function Tile({ label, value, detail, to, color, live = false }: { label: string; value: number | undefined; detail: string; to: string; color: string; live?: boolean }) {
   return (
-    <Box>
-      <Typography variant="h3" component="div" sx={{ fontSize: '2rem', lineHeight: 1.2 }} color={emphasis && value > 0 ? 'error.main' : 'text.primary'}>
-        {value}
-      </Typography>
-      <Typography variant="caption" color="text.secondary" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
-        {live && value > 0 && <LiveDot color={PRIORITY_COLOR[1]} />}
+    <Paper
+      component={RouterLink}
+      to={to}
+      data-testid={`tile-${label}`}
+      sx={{ p: 2.5, minWidth: 0, textDecoration: 'none', color: 'inherit', borderTop: `4px solid ${color}`, transition: 'transform .15s, box-shadow .15s', '&:hover': { transform: 'translateY(-2px)', boxShadow: '0 8px 24px rgba(15,42,46,0.08)' } }}
+    >
+      <Typography variant="body2" color="text.secondary" sx={{ display: 'flex', alignItems: 'center', gap: 1 }}>
+        {live && !!value && <LiveDot color={color} />}
         {label}
       </Typography>
+      <Typography component="div" data-value sx={{ fontSize: '2.25rem', fontWeight: 600, lineHeight: 1.25 }}>
+        {value ?? '-'}
+      </Typography>
+      <Typography variant="caption" color="text.secondary">
+        {value === undefined ? 'Not available right now' : detail}
+      </Typography>
+    </Paper>
+  );
+}
+
+function Tiles({ summary }: { summary: DashboardSummary }) {
+  const { incidents, majorIncidents, problems } = summary;
+  return (
+    <Box sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: 'repeat(2, minmax(0, 1fr))', md: 'repeat(4, minmax(0, 1fr))' } }}>
+      <Tile label="Open incidents" value={incidents?.open} detail={`${incidents?.resolvedToday} resolved today, ${incidents?.total} in total`} to="/incidents" color={STATUS_COLOR.NEW} />
+      <Tile label="Critical and open" value={incidents?.criticalOpen} detail="Priority 1, not yet resolved" to="/incidents" color={PRIORITY_COLOR[1]} />
+      <Tile label="Active major incidents" value={majorIncidents?.active} detail={`${majorIncidents?.total} declared in total`} to="/major-incidents" color={PRIORITY_COLOR[2]} live />
+      <Tile label="Open problems" value={problems?.open} detail={`Open corrective actions: ${problems?.openActions}. Problems in total: ${problems?.total}`} to="/problems" color={ACCENT} />
     </Box>
   );
 }
@@ -93,8 +115,7 @@ const PROBLEM_LABEL: Record<string, string> = {
 };
 const PRIORITY_NAME: Record<string, string> = { '1': 'P1', '2': 'P2', '3': 'P3', '4': 'P4', '5': 'P5' };
 
-const figures = { display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: 2 };
-
+/** The breakdown of each service's records. */
 function Cards({ summary }: { summary: DashboardSummary }) {
   const { incidents, majorIncidents, problems } = summary;
   return (
@@ -102,39 +123,16 @@ function Cards({ summary }: { summary: DashboardSummary }) {
       <Card title="Incidents" part="incidents" source="From the Incident service. Open means New or In progress; critical means priority 1.">
         {incidents && (
           <Stack spacing={2}>
-            <Box sx={figures}>
-              <Figure label="Open" value={incidents.open} />
-              <Figure label="Critical and open" value={incidents.criticalOpen} emphasis />
-              <Figure label="Resolved today" value={incidents.resolvedToday} />
-              <Figure label="Total" value={incidents.total} />
-            </Box>
             <Breakdown counts={incidents.byState} order={['NEW', 'IN_PROGRESS', 'ON_HOLD', 'RESOLVED', 'CLOSED', 'CANCELLED']} labels={STATE_LABEL} />
             <Breakdown counts={incidents.byPriority} order={['1', '2', '3', '4', '5']} labels={PRIORITY_NAME} colors={PRIORITY_COLOR} />
           </Stack>
         )}
       </Card>
       <Card title="Major incidents" part="majorIncidents" source="From the Major Incident service. Active means Declared or Mitigating.">
-        {majorIncidents && (
-          <Stack spacing={2}>
-            <Box sx={figures}>
-              <Figure label="Active" value={majorIncidents.active} emphasis live />
-              <Figure label="Total" value={majorIncidents.total} />
-            </Box>
-            <Breakdown counts={majorIncidents.byStatus} order={['DECLARED', 'MITIGATING', 'RESOLVED', 'CLOSED']} labels={MAJOR_LABEL} />
-          </Stack>
-        )}
+        {majorIncidents && <Breakdown counts={majorIncidents.byStatus} order={['DECLARED', 'MITIGATING', 'RESOLVED', 'CLOSED']} labels={MAJOR_LABEL} />}
       </Card>
       <Card title="Problems and RCA" part="problems" source="From the RCA service. Open actions are corrective actions not yet Done.">
-        {problems && (
-          <Stack spacing={2}>
-            <Box sx={figures}>
-              <Figure label="Open problems" value={problems.open} />
-              <Figure label="Open actions" value={problems.openActions} emphasis />
-              <Figure label="Total" value={problems.total} />
-            </Box>
-            <Breakdown counts={problems.byStatus} order={['NEW', 'ASSESS', 'ROOT_CAUSE_ANALYSIS', 'FIX_IN_PROGRESS', 'RESOLVED', 'CLOSED']} labels={PROBLEM_LABEL} />
-          </Stack>
-        )}
+        {problems && <Breakdown counts={problems.byStatus} order={['NEW', 'ASSESS', 'ROOT_CAUSE_ANALYSIS', 'FIX_IN_PROGRESS', 'RESOLVED', 'CLOSED']} labels={PROBLEM_LABEL} />}
       </Card>
     </Box>
   );
@@ -222,7 +220,7 @@ export function DashboardPage() {
       {summary.isLoading && (
         <Box aria-hidden sx={{ display: 'grid', gap: 2, gridTemplateColumns: { xs: '1fr', md: 'repeat(3, 1fr)' } }}>
           {[0, 1, 2].map((i) => (
-            <Skeleton key={i} variant="rounded" height={320} animation="wave" sx={{ borderRadius: 3 }} />
+            <Skeleton key={i} variant="rounded" height={120} animation="wave" sx={{ borderRadius: 3 }} />
           ))}
         </Box>
       )}
@@ -230,6 +228,8 @@ export function DashboardPage() {
       {summary.data && summary.data.unavailable.length > 0 && (
         <Alert severity="warning">Some figures are missing because a service did not answer: {summary.data.unavailable.join(', ')}. The cards that could be filled are shown.</Alert>
       )}
+      {summary.data && <Tiles summary={summary.data} />}
+      <NeedsAttention />
       {summary.data && <Cards summary={summary.data} />}
       <TrendChart days={days} />
     </Stack>

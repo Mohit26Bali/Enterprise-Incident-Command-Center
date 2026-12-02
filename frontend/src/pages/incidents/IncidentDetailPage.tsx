@@ -137,6 +137,8 @@ export function IncidentDetailPage() {
           )}
           <ErrorAlert error={actionError} />
 
+          {/* On a wide screen the record is on the left and its notes are beside it; on a narrow one the notes follow. */}
+          <Box sx={{ display: 'grid', gap: 2, alignItems: 'start', gridTemplateColumns: { xs: 'minmax(0, 1fr)', lg: 'minmax(0, 1fr) minmax(0, 1fr)' } }}>
           <Paper>
             <Stack direction="row" spacing={1.5} sx={{ alignItems: 'center', flexWrap: 'wrap', px: 3, pt: 2 }} useFlexGap>
               <StateChip state={incident.state} />
@@ -145,7 +147,13 @@ export function IncidentDetailPage() {
                 <Chip size="small" color="error" variant="outlined" clickable component={RouterLink} to={`/major-incidents/${incident.majorIncidentId}`} label={`Major incident #${incident.majorIncidentId}`} />
               )}
             </Stack>
-            <RecordForm>
+            <RecordForm beside>
+              <FormRow label="Short description" wide>
+                {incident.shortDescription}
+              </FormRow>
+              <FormRow label="Description" wide>
+                {incident.description}
+              </FormRow>
               <FormRow label="Number">{incident.number}</FormRow>
               <FormRow label="State">{STATE_LABEL[incident.state]}</FormRow>
               {incident.holdReason && <FormRow label="On hold reason">{HOLD_REASON_LABEL[incident.holdReason]}</FormRow>}
@@ -161,12 +169,6 @@ export function IncidentDetailPage() {
               <FormRow label="Last updated">{formatDateTime(incident.updatedAt)}</FormRow>
               {incident.resolvedAt && <FormRow label="Resolved">{formatDateTime(incident.resolvedAt)}</FormRow>}
               {incident.closedAt && <FormRow label="Closed">{formatDateTime(incident.closedAt)}</FormRow>}
-              <FormRow label="Short description" wide>
-                {incident.shortDescription}
-              </FormRow>
-              <FormRow label="Description" wide>
-                {incident.description}
-              </FormRow>
             </RecordForm>
 
             {incident.resolutionCode && (incident.state === 'RESOLVED' || incident.state === 'CLOSED') && (
@@ -251,6 +253,7 @@ export function IncidentDetailPage() {
               </Box>
             )}
           </Paper>
+          </Box>
 
           <ResolveDialog incident={incident} open={dialog === 'resolve'} onClose={() => setDialog(null)} onDone={setNotice} />
           <ReopenDialog incident={incident} open={dialog === 'reopen'} onClose={() => setDialog(null)} onDone={setNotice} />

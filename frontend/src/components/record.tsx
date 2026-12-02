@@ -38,9 +38,9 @@ export function RecordHeader({ kind, title, back, actions }: { kind: string; tit
   );
 }
 
-/** A record form: label on the left (right-aligned), value on the right, two columns on a wide screen. */
-export function RecordForm({ children }: { children: ReactNode }) {
-  return <Box sx={{ display: 'grid', columnGap: 6, rowGap: 1.5, p: 3, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr' } }}>{children}</Box>;
+/** A record form: label, then value; two columns on a wide screen. beside: something stands next to the form on very wide screens, so there it keeps one column. */
+export function RecordForm({ children, beside = false }: { children: ReactNode; beside?: boolean }) {
+  return <Box sx={{ display: 'grid', columnGap: 6, rowGap: 1.5, p: 3, gridTemplateColumns: { xs: '1fr', md: '1fr 1fr', ...(beside ? { lg: '1fr' } : {}) } }}>{children}</Box>;
 }
 
 /** stacked: the label sits above the value, for narrow side panels. */

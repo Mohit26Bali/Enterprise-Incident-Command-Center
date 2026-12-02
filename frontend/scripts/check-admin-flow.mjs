@@ -30,8 +30,9 @@ const b = await launchBrowser();
 const text = () => b.text();
 const has = async (s) => (await text()).includes(s);
 const waitText = (s, ms) => b.waitFor(`document.body.innerText.includes(${JSON.stringify(s)})`, 'the text: ' + s, ms);
-const figure = (card, label) =>
-  b.js(`(() => { const c=[...document.querySelectorAll('.MuiPaper-root')].find(p=>p.querySelector('h2')?.textContent==='${card}'); if(!c) return null; const cap=[...c.querySelectorAll('.MuiTypography-caption')].find(x=>x.textContent==='${label}'); return cap ? Number(cap.previousElementSibling.textContent) : null; })()`);
+// a headline number of the dashboard, read from its tile
+const tileValue = (label) => `document.querySelector('[data-testid="tile-${label}"] [data-value]')?.textContent`;
+const figure = (label) => b.js(`(() => { const t=${tileValue(label)}; return t === undefined || t === '-' ? null : Number(t); })()`);
 
 try {
   // ================================================================== access
@@ -55,15 +56,15 @@ try {
 
   if (!rcaDown) {
     await b.waitFor('document.querySelector("[data-testid=updated]")?.textContent.includes("Updated")', 'the update time');
-    const openShown = await figure('Incidents', 'Open');
-    const criticalShown = await figure('Incidents', 'Critical and open');
+    const openShown = await figure('Open incidents');
+    const criticalShown = await figure('Critical and open');
     b.check('the incident figures on the page equal the server numbers', openShown === summaryBefore.incidents.open && criticalShown === summaryBefore.incidents.criticalOpen, `page ${openShown}/${criticalShown} server ${summaryBefore.incidents.open}/${summaryBefore.incidents.criticalOpen}`);
     b.check('no card says "Unavailable" while all services are up', !(await has('Unavailable:')));
 
     await make('critical for the dashboard', 'Network', 1, 1);
     // the figure is kept for up to 15 seconds: press Refresh until it has caught up
     for (let i = 0; i < 6; i++) { await b.clickButton('Refresh'); await new Promise((resolve) => setTimeout(resolve, 5000)); }
-    await b.waitFor(`(() => { const c=[...document.querySelectorAll('.MuiPaper-root')].find(p=>p.querySelector('h2')?.textContent==='Incidents'); const cap=[...c.querySelectorAll('.MuiTypography-caption')].find(x=>x.textContent==='Critical and open'); return cap && Number(cap.previousElementSibling.textContent)>=${summaryBefore.incidents.criticalOpen + 1}; })()`, 'critical +1 after Refresh');
+    await b.waitFor(`Number(${tileValue('Critical and open')}) >= ${summaryBefore.incidents.criticalOpen + 1}`, 'critical +1 after Refresh');
     b.check('a new critical incident raises "Critical and open" by one after Refresh', true);
 
     const label7 = await b.js(`document.querySelector('[role=img]').getAttribute('aria-label')`);
@@ -77,7 +78,7 @@ try {
   } else {
     await b.waitFor('!!document.querySelector("[data-testid=unavailable-problems]")', 'the unavailable card for problems', 15000);
     b.check('RCA service down: the problems card says Unavailable', true);
-    b.check('RCA service down: the incident and major incident cards are still filled', (await figure('Incidents', 'Open')) !== null && (await figure('Major incidents', 'Active')) !== null && !(await b.js(`!!document.querySelector('[data-testid=unavailable-incidents]')`)));
+    b.check('RCA service down: the incident and major incident cards are still filled', (await figure('Open incidents')) !== null && (await figure('Active major incidents')) !== null && !(await b.js(`!!document.querySelector('[data-testid=unavailable-incidents]')`)));
     b.check('RCA service down: a warning names the missing part', await has('Some figures are missing'));
   }
 
