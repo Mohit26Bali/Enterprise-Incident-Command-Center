@@ -1,0 +1,57 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: api-gateway
+  # The HTTP client the gateway uses to call the services. The live feed (server-sent events, C10) keeps one connection open per browser
+  # tab. The default here is Apache HttpClient (it comes with the Eureka client): it allows 5 connections per service, and when a browser
+  # closes a stream it reads the rest of the endless answer before it lets go, so the connection is never freed. After a few tabs every other
+  # request to the incident service waited for ever (found live on 2026-11-28; direct calls to the service stayed fast). The JDK client
+  # has no such limit of 5, but it also reads a left stream to its end (found 2026-12-02: 183 gateway threads held this way). That is why
+  # the incident service ends every stream after 60 seconds.
+  http:
+    client:
+      factory: jdk
+  cloud:
+    gateway:
+      server:
+        webmvc:
+          routes:
+            - id: assignment-service
+              uri: lb://assignment-service
+              predicates:
+                - Path=/api/auth/**, /api/users/**, /api/teams/**, /api/assignment-rules/**, /api/assignment/**
+            - id: incident-service
+              uri: lb://incident-service
+              predicates:
+                - Path=/api/incidents/**
+            - id: major-incident-service
+              uri: lb://major-incident-service
+              predicates:
+                - Path=/api/major-incidents/**
+            - id: rca-service
+              uri: lb://rca-service
+              predicates:
+                - Path=/api/problems/**
+            - id: dashboard-service
+              uri: lb://dashboard-service
+              predicates:
+                - Path=/api/dashboard/**
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+icc:
+  security:
+    public-paths: /api/auth/login,/actuator/health
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health

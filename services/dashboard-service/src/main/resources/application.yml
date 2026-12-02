@@ -1,0 +1,34 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: dashboard-service
+  cloud:
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 2000
+            # the three services read ServiceNow for these numbers; a slow instance can take several seconds
+            read-timeout: 8000
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+icc:
+  security:
+    public-paths: /actuator/health,/v3/api-docs/**,/swagger-ui/**,/swagger-ui.html
+
+# OpenAPI description (D24). Open for local development; the gateway has no route for these paths, so they are
+# not reachable through port 8080. Switch them off or protect them in any real deployment.
+springdoc:
+  paths-to-exclude: /internal/**   # service-to-service endpoints are not part of the contract
